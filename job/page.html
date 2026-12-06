@@ -3852,6 +3852,7 @@ AL.city = (t) => { // dark-blue city of tiny glowing screens
   return s;
 };
 
+AL.tag = (x, y, txt, fs = 40, bg = '#1E2A44', fg = '#FFD640', p = 1) => { const w = txt.length * fs * 0.74 + 60; return `<g transform="translate(${x} ${y}) scale(${p})" opacity="${p > 0.01 ? 1 : 0}"><rect x="${-w / 2}" y="${-fs * 0.95}" width="${w}" height="${fs * 1.5}" rx="${fs * 0.3}" fill="${bg}"/>${SX.T(0, fs * 0.22, fs, fg, txt)}</g>`; };
 SETS.insA = (t, o) => {
   const k = o.kind, T = o.t0 || 0; let s = PL.defs() + NW.defs();
   const bg = c => `<rect width="1600" height="900" fill="${c}"/>`;
@@ -3866,7 +3867,7 @@ SETS.insA = (t, o) => {
     const c = NW.fade(t, o.crackT ?? T + 0.4, 0.5), shake = c > 0 && c < 1 ? Math.sin(t * 90) * 6 : 0;
     s += `<ellipse cx="800" cy="470" rx="360" ry="320" fill="#FFD640" opacity="0.12"/>` + AL.lock(800 + shake, 470, 1.25, { crack: c });
     if (c > 0) for (let i = 0; i < 10; i++) { const a = i * 0.63, d = 60 + 220 * c; s += `<circle cx="${800 + Math.cos(a) * d}" cy="${470 + Math.sin(a) * d * 0.7}" r="${7 * (1 - c) + 2}" fill="#FFF6C8" opacity="${1 - c * 0.7}"/>`; }
-    if (o.label) s += SX.tag(800, 790, o.label, 48, '#F4EFE2', '#1E2A44', NW.pop(t, T + 0.2));
+    if (o.label) s += AL.tag(800, 790, o.label, 48, '#F4EFE2', '#1E2A44', NW.pop(t, T + 0.2));
   }
   if (k === 'coin') { // coin splits in two at o.splitT, red arrow down, o.tag
     s += bg('#1E2A44'); for (let i = 0; i < 7; i++) s += `<line x1="0" y1="${120 + i * 110}" x2="1600" y2="${120 + i * 110}" stroke="#2A3A5E" stroke-width="2"/>`;
@@ -3876,7 +3877,7 @@ SETS.insA = (t, o) => {
     s += `<g clip-path="url(#alL)"><g transform="translate(${-d} ${40 * p}) rotate(${-14 * p} 800 450)">${AL.coin(800, 450, 230)}</g></g><g clip-path="url(#alR)"><g transform="translate(${d} ${60 * p}) rotate(${16 * p} 800 450)">${AL.coin(800, 450, 230)}</g></g>`;
     if (p > 0) s += `<path d="M800 ${200} L812 300 L790 360 L815 450 L788 540 L806 700" stroke="#FFF6C8" stroke-width="6" fill="none" opacity="${1 - p}"/>`;
     const a = NW.pop(t, (o.splitT ?? T + 0.6) + 0.3); s += `<g transform="translate(1330 380) scale(${a})" opacity="${a > 0.01 ? 1 : 0}"><rect x="-34" y="-180" width="68" height="250" fill="#E8303A"/><path d="M-90 60 L90 60 L0 190 Z" fill="#E8303A"/></g>`;
-    if (o.tag) s += SX.tag(800, 820, o.tag, 50, '#E8303A', '#fff', NW.pop(t, (o.splitT ?? T + 0.6) + 0.5));
+    if (o.tag) s += AL.tag(800, 740, o.tag, 50, '#E8303A', '#fff', NW.pop(t, (o.splitT ?? T + 0.6) + 0.5));
   }
   if (k === 'icons') { // three questions pop one by one (o.ts)
     s += bg('#F2E6CC') + `<rect width="1600" height="900" fill="url(#plWall)" opacity="0.5"/>`;
@@ -3886,9 +3887,10 @@ SETS.insA = (t, o) => {
       if (i === 0) ic = AL.lock(0, 0, 0.55, { crack: 1 });
       if (i === 1) ic = `<circle r="120" fill="#FFD640" stroke="#B5851E" stroke-width="8"/><circle cx="-42" cy="-20" r="16" fill="#1E2228"/><circle cx="42" cy="-20" r="16" fill="#1E2228"/><path d="M-50 60 Q0 20 50 60" stroke="#1E2228" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M90 -70 q16 30 0 46 q-16 -16 0 -46 Z" fill="#6AC0FF"/>`;
       if (i === 2) ic = AL.lock(0, 0, 0.55, { fresh: true });
-      s += `<g transform="translate(${x} 400) scale(${p})" opacity="${p > 0.01 ? 1 : 0}"><circle r="190" fill="#fff" opacity="0.7"/>${ic}</g>` + SX.tag(x, 700, lab[i], 40, '#1E2A44', '#FFD640', p);
+      s += `<g transform="translate(${x} 400) scale(${p})" opacity="${p > 0.01 ? 1 : 0}"><circle r="190" fill="#fff" opacity="0.7"/>${ic}</g>` + AL.tag(x, 700, lab[i], 40, '#1E2A44', '#FFD640', p);
     });
     s += AL.T(800, 170, 58, '#1E2A44', '3 THINGS TO KNOW', 900);
+    (o.checks || []).forEach((tt, i) => { if (tt != null && t > tt) { const p = NW.pop(t, tt); s += `<g transform="translate(${330 + i * 470 + 120} 300) scale(${p})"><circle r="60" fill="#3EA86A"/><path d="M-28 2 l20 22 l38 -42" stroke="#fff" stroke-width="14" fill="none" stroke-linecap="round"/></g>`; } });
   }
   if (k === 'browser') { // laptop browser; padlock pulses at o.lockT; o.tag
     s += bg('#E9DCC4') + `<rect y="660" width="1600" height="240" fill="#8A6A48"/>`;
@@ -3898,7 +3900,7 @@ SETS.insA = (t, o) => {
     s += `<g transform="translate(392 150) scale(${pl})"><path d="M-9 -4 V-12 Q-9 -21 0 -21 Q9 -21 9 -12 V-4" stroke="#4A5060" stroke-width="4" fill="none"/><rect x="-13" y="-5" width="26" height="20" rx="4" fill="#4A5060"/></g><text x="420" y="160" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="26" fill="#2E3A4E">https://www.mygameshop.com</text>`;
     if (o.lockT != null && t > o.lockT) s += `<circle cx="392" cy="150" r="${30 + 20 * NW.fade(t, o.lockT, 0.6)}" fill="none" stroke="#E8303A" stroke-width="6" opacity="${1 - 0.5 * NW.fade(t, o.lockT + 1, 0.5)}"/>`;
     s += `<rect x="270" y="230" width="500" height="380" rx="16" fill="#6A4AC0"/>${AL.T(520, 440, 64, '#fff', 'GAME SHOP')}<rect x="820" y="240" width="500" height="40" rx="10" fill="#D6DAE2"/><rect x="820" y="310" width="380" height="24" rx="10" fill="#E4E8EE"/><rect x="820" y="350" width="420" height="24" rx="10" fill="#E4E8EE"/><rect x="820" y="520" width="240" height="70" rx="35" fill="#3EA86A"/>${AL.T(940, 566, 30, '#fff', 'BUY')}`;
-    if (o.tag) s += SX.tag(800, 800, o.tag, 46, '#1E2A44', '#FFD640', NW.pop(t, o.tagT ?? T + 0.3));
+    if (o.tag) s += AL.tag(800, 800, o.tag, 46, '#1E2A44', '#FFD640', NW.pop(t, o.tagT ?? T + 0.3));
   }
   if (k === 'scramble') { // note scrambles at o.scrT, key arrives at o.keyT and unscrambles; o.label
     s += bg('#9FC8E4') + `<rect y="700" width="1600" height="200" fill="#B5885A"/>`;
@@ -3907,12 +3909,12 @@ SETS.insA = (t, o) => {
     const shown = (sc && !un) ? msg.split('').map((ch, i) => ch === ' ' ? ' ' : chars[Math.floor(hash(i + Math.floor(t * 12)) * chars.length)]).join('') : msg;
     s += `<g transform="rotate(-3 800 400)"><rect x="330" y="180" width="940" height="460" rx="12" fill="#FFF8E4" stroke="#D8C8A0" stroke-width="4"/>${[0, 1, 2, 3, 4, 5].map(i => `<line x1="370" y1="${300 + i * 56}" x2="1230" y2="${300 + i * 56}" stroke="#BFD8F0" stroke-width="3"/>`).join('')}<text x="800" y="${400}" text-anchor="middle" font-family="Comic Sans MS, Arial" font-weight="700" font-size="58" fill="${sc && !un ? '#C8302A' : '#2E3A6E'}">${esc(shown.slice(0, 10))}</text><text x="800" y="${480}" text-anchor="middle" font-family="Comic Sans MS, Arial" font-weight="700" font-size="58" fill="${sc && !un ? '#C8302A' : '#2E3A6E'}">${esc(shown.slice(11))}</text></g>`;
     if (o.keyT != null) { const p = easeOut(NW.fade(t, o.keyT, 0.6)); s += `<g transform="translate(${lerp(1800, 1240, p)} ${lerp(300, 620, p)}) rotate(${-30 + 30 * p})"><circle r="50" fill="none" stroke="#E8B23A" stroke-width="24"/><rect x="40" y="-12" width="200" height="24" fill="#E8B23A"/><rect x="190" y="12" width="20" height="40" fill="#E8B23A"/><rect x="220" y="12" width="20" height="30" fill="#E8B23A"/></g>`; }
-    if (o.label) s += SX.tag(800, 110, o.label, 54, '#1E2A44', '#FFD640', NW.pop(t, o.labelT ?? T + 0.2));
+    if (o.label) s += AL.tag(800, 110, o.label, 54, '#1E2A44', '#FFD640', NW.pop(t, o.labelT ?? T + 0.2));
   }
   if (k === 'diary') { // Max holds up a pink diary with a tiny lock
     s += bg('#E9DCC4') + `<rect width="1600" height="900" fill="url(#plWall)"/>`;
     s += `<g transform="rotate(-4 800 430)"><rect x="530" y="150" width="540" height="620" rx="26" fill="#E87AA8" stroke="#B84E7E" stroke-width="10"/><rect x="560" y="180" width="480" height="560" rx="16" fill="none" stroke="#F6B6D0" stroke-width="5"/>${AL.T(800, 330, 70, '#fff', 'DIARY')}${NW.heart(800, 470, 50, '#fff')}<rect x="1040" y="400" width="80" height="70" rx="10" fill="#E8B23A"/><circle cx="1080" cy="430" r="10" fill="#8A6A20"/></g>` + AL.hand(535, 560, 30) + AL.hand(1075, 580, -30);
-    if (o.tag) s += SX.tag(800, 795, o.tag, 44, '#1E2A44', '#FFD640', NW.pop(t, T + 0.3));
+    if (o.tag) s += AL.tag(800, 795, o.tag, 44, '#1E2A44', '#FFD640', NW.pop(t, T + 0.3));
   }
   if (k === 'guard') { // bank, card, password box, chat bubble, each gets a small lock (o.ts); o.countT shows BILLIONS EVERY DAY
     s += bg('#2E3A5A');
@@ -3923,7 +3925,7 @@ SETS.insA = (t, o) => {
       `<rect x="-150" y="-50" width="300" height="100" rx="16" fill="#fff"/>${AL.T(0, 22, 64, '#1E2A44', '• • • • • •')}${AL.T(0, 168, 32, '#E9E2CC', 'PASSWORDS')}`,
       `<path d="M-140 -90 h280 q20 0 20 20 v120 q0 20 -20 20 h-180 l-50 40 v-40 h-50 q-20 0 -20 -20 v-120 q0 -20 20 -20 Z" fill="#3EA86A"/><rect x="-100" y="-50" width="200" height="16" rx="8" fill="#fff"/><rect x="-100" y="-10" width="140" height="16" rx="8" fill="#fff"/>${AL.T(0, 168, 32, '#E9E2CC', 'MESSAGES')}`];
     icons.forEach((ic, i) => { const p = NW.pop(t, ts[i]); s += `<g transform="translate(${X[i]} 420) scale(${0.9 * p})" opacity="${p > 0.01 ? 1 : 0}">${ic}${AL.lock(120, -110, 0.28, {})}</g>`; });
-    if (o.countT != null) s += SX.tag(800, 140, 'BILLIONS. EVERY. DAY.', 60, '#FFD640', '#1E2228', NW.pop(t, o.countT));
+    if (o.countT != null) s += AL.tag(800, 140, 'BILLIONS. EVERY. DAY.', 60, '#FFD640', '#1E2228', NW.pop(t, o.countT));
   }
   return s + NW.vig();
 };
@@ -3938,5 +3940,150 @@ NW.tvScreen = (x, y, w, h, kind, t) => {
   const msg = 'BITCOIN FALLS BELOW $41,000  -  "NOT AN IMMEDIATE THREAT" SAY AI COMPANIES  -  '; const off = (t * 90) % 1300;
   s += `<svg x="200" y="350" width="600" height="100"><text x="${20 - off}" y="62" font-family="${SX.font}" font-weight="800" font-size="30" fill="#fff">${msg + msg}</text></svg>`;
   return s + `<path d="M0 450 L260 0 L330 0 L70 450 Z" fill="#fff" opacity="0.06"/></svg>`;
+};
+
+// ---------- scenes 3-11: insB (o.kind): guess | homework | lab | door | chalk | gov | statement | nsa | globe | chart | sell | pizza | boss | planet | forecast | newlock | cal2027 | unknown | secret | fridge ----------
+AL.screen = (x, y, w, h, t, c = '#2E6AB0') => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="#1A1E26"/><rect x="${x + 8}" y="${y + 8}" width="${w - 16}" height="${h - 16}" fill="${c}" opacity="0.85"/>${[0, 1, 2, 3].map(i => `<rect x="${x + 20}" y="${y + 22 + i * (h - 40) / 4}" width="${(w - 40) * (0.4 + 0.5 * hash(i + Math.floor(t * 3) + x))}" height="8" fill="#fff" opacity="0.6"/>`).join('')}`;
+AL.pc = (x, y, s, t, beard = 0) => { // cute little computer with a face
+  let g = `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-150" y="-120" width="300" height="210" rx="22" fill="#D6DAE2" stroke="#8A919C" stroke-width="8"/><rect x="-125" y="-98" width="250" height="160" rx="10" fill="#1E3466"/><circle cx="-45" cy="-30" r="14" fill="#fff"/><circle cx="45" cy="-30" r="14" fill="#fff"/><path d="M-30 20 Q0 ${beard > 0 ? 10 : 34} 30 20" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="-40" y="90" width="80" height="40" fill="#8A919C"/><rect x="-100" y="128" width="200" height="18" rx="9" fill="#8A919C"/>`;
+  if (beard > 0) g += `<path d="M-100 40 Q0 ${40 + 160 * beard} 100 40 Q60 70 0 60 Q-60 70 -100 40 Z" fill="#D8D8D8" stroke="#A8A8A8" stroke-width="3"/><path d="M-60 -60 h40 M20 -60 h40" stroke="#D8D8D8" stroke-width="10" stroke-linecap="round"/>`;
+  return g + '</g>';
+};
+AL.house = (x, y, s, c = '#E4D6BC', roof = '#B0623E') => `<g transform="translate(${x} ${y}) scale(${s})"><rect x="-120" y="-120" width="240" height="160" fill="${c}"/><path d="M-145 -115 L0 -220 L145 -115 Z" fill="${roof}"/><rect x="-30" y="-50" width="60" height="90" fill="#6E4A2E"/><rect x="-100" y="-90" width="50" height="40" fill="#BFE0F4"/><rect x="50" y="-90" width="50" height="40" fill="#BFE0F4"/></g>`;
+SETS.insB = (t, o) => {
+  const k = o.kind, T = o.t0 || 0; let s = PL.defs() + NW.defs();
+  const bg = c => `<rect width="1600" height="900" fill="${c}"/>`;
+  const P = (tt, d) => NW.pop(t, tt, d), F = (tt, d) => NW.fade(t, tt, d);
+  if (k === 'guess') { // little computer guessing keys; tries counter; calendar years fly; beard grows at o.beardT
+    s += bg('#E9DCC4') + `<rect width="1600" height="900" fill="url(#plWall)"/><rect y="680" width="1600" height="220" fill="#8A6A48"/>`;
+    const b = o.beardT != null ? F(o.beardT, 1.2) : 0; s += AL.pc(560, 520, 1.3, t, b);
+    const keys = ['1234', '0000', 'ABCD', '7X9Q', 'K3Y?', 'Z81P', 'Q0Q0', 'M4X!']; const kk = keys[Math.floor(t * 8) % keys.length];
+    s += `<rect x="960" y="200" width="480" height="140" rx="20" fill="#1E2A44"/>${AL.T(1200, 296, 80, '#FF6B6B', kk)}${AL.T(1200, 390, 34, '#5A4A3A', 'WRONG. TRY AGAIN.', 800)}`;
+    const n = Math.floor(Math.max(0, t - T) * 987654) + 1200000; s += AL.tag(1200, 480, 'GUESSES: ' + n.toLocaleString('en-US'), 40, '#E8B23A', '#1E2228', 1);
+    if (o.yearsT != null && t > o.yearsT) { const y = Math.floor(2026 + Math.pow(Math.max(0, t - o.yearsT), 3) * 900); for (let i = 0; i < 6; i++) { const ph = ((t - o.yearsT) * 1.4 + i / 6) % 1; s += `<g transform="translate(${1000 + i * 70} ${lerp(560, 140, ph)}) rotate(${ph * 60 - 30})" opacity="${1 - ph}"><rect x="-50" y="-40" width="100" height="80" fill="#fff" stroke="#C8302A" stroke-width="4"/><rect x="-50" y="-40" width="100" height="20" fill="#C8302A"/></g>`; } s += AL.tag(1200, 640, 'YEAR ' + y.toLocaleString('en-US'), 50, '#1E2A44', '#FFD640', P(o.yearsT)); }
+  }
+  if (k === 'homework') { // math worksheet nobody can finish
+    s += bg('#9FC8E4') + `<rect y="720" width="1600" height="180" fill="#B5885A"/><g transform="rotate(-3 800 420)"><rect x="380" y="90" width="840" height="640" fill="#fff" stroke="#C8D4E0" stroke-width="4"/>${AL.T(800, 170, 40, '#2E3A6E', 'MATH HOMEWORK', 900)}`;
+    ['48,611 x 93,557 = ?', 'find the 2 secret primes', '...  ...  ...'].forEach((l, i) => s += AL.T(800, 270 + i * 90, 46, '#2E3A6E', l, 700));
+    s += `<text x="800" y="620" text-anchor="middle" font-family="${SX.font}" font-weight="900" font-size="150" fill="#C8302A" opacity="${F(o.infT ?? T + 0.8)}">∞</text></g>` + AL.tag(800, 760, 'NOBODY CAN FINISH IT', 50, '#1E2A44', '#FFD640', P(o.tagT ?? T + 1));
+  }
+  if (k === 'lab') { // test lab: two generic AI screens look at a giant lock; crack found at o.findT. Company names as plain text only.
+    s += bg('#DCE6EE') + `<rect width="1600" height="900" fill="url(#plWall)" opacity="0.5"/><rect y="700" width="1600" height="200" fill="#B8C4CE"/>`;
+    s += `<ellipse cx="800" cy="430" rx="300" ry="270" fill="#fff" opacity="0.5"/>` + AL.lock(800, 450, 0.9, { crack: o.findT != null ? F(o.findT, 0.5) : 0 });
+    [[260, '#3A6AB0'], [1340, '#3A9A7A']].forEach(([x, c], i) => {
+      s += `<rect x="${x - 150}" y="380" width="300" height="200" rx="16" fill="#1A1E26"/><rect x="${x - 136}" y="394" width="272" height="172" rx="8" fill="${c}"/><circle cx="${x - 40}" cy="460" r="16" fill="#fff"/><circle cx="${x + 40}" cy="460" r="16" fill="#fff"/><rect x="${x - 40}" y="580" width="80" height="120" fill="#5A6270"/>`;
+      const mg = `<g transform="translate(${x + (i ? -190 : 190)} ${440 + Math.sin(t * 2 + i) * 10}) rotate(${i ? 30 : -30})"><circle r="50" fill="#DFF2FF" fill-opacity="0.5" stroke="#5A6270" stroke-width="12"/><rect x="-8" y="48" width="16" height="90" fill="#5A6270"/></g>`; s += mg;
+      if (o.names) s += AL.tag(x, 330, o.names[i], 38, '#F4EFE2', '#1E2A44', P(T + 0.2 + i * 0.3));
+    });
+    if (o.tag) s += AL.tag(800, 740, o.tag, 46, '#1E2A44', '#FFD640', P(o.tagT ?? T + 0.5));
+    if (o.findT != null && t > o.findT) s += `<circle cx="780" cy="470" r="${120 + 30 * Math.sin(t * 6)}" fill="none" stroke="#E8303A" stroke-width="8" opacity="0.8"/>`;
+  }
+  if (k === 'door') { // front door of a house, hinge wobbles; locksmith is an actor
+    s += bg('#BFE0F4') + `<rect y="640" width="1600" height="260" fill="#9AB07A"/><rect x="300" y="60" width="1000" height="640" fill="#E4D6BC"/><rect x="300" y="60" width="1000" height="40" fill="#B0623E"/>`;
+    const w = o.wobbleT != null && t > o.wobbleT ? Math.sin(t * 18) * 3 : 0;
+    s += `<rect x="620" y="200" width="300" height="500" fill="#8A5A38"/><g transform="rotate(${w} 640 220)"><rect x="630" y="210" width="280" height="490" fill="#B5733E" stroke="#7A4A28" stroke-width="6"/><circle cx="870" cy="460" r="14" fill="#E8B23A"/>${[0, 1].map(i => `<rect x="650" y="${250 + i * 120}" width="240" height="90" fill="none" stroke="#7A4A28" stroke-width="5"/>`).join('')}</g>`;
+    s += `<rect x="618" y="${260 + w}" width="22" height="50" fill="#9AA0A8"/><rect x="618" y="580" width="22" height="50" fill="#9AA0A8"/>`;
+    if (o.wobbleT != null) s += AL.tag(430, 270, 'WOBBLY!', 44, '#E8303A', '#fff', P(o.wobbleT + 0.2)) + `<path d="M520 290 L612 282" stroke="#E8303A" stroke-width="8" opacity="${P(o.wobbleT + 0.2)}"/>`;
+    s += `<rect x="330" y="300" width="200" height="160" fill="#BFE0F4" stroke="#F4EFE2" stroke-width="10"/><rect x="1080" y="300" width="200" height="160" fill="#BFE0F4" stroke="#F4EFE2" stroke-width="10"/>` + PL.plant(1150, 700, 0.6, t);
+  }
+  if (k === 'chalk') { // chalkboard math; crack was ALWAYS there
+    s += bg('#3E5A46') + `<rect x="80" y="60" width="1440" height="700" fill="#2E4A3A" stroke="#8A5A38" stroke-width="24"/>`;
+    ['a² + b² = c²', 'p x q = N', '2^256 ...'].forEach((l, i) => s += `<text x="${260 + i * 420}" y="${220 + (i % 2) * 120}" font-family="Comic Sans MS, Arial" font-size="56" fill="#E9EEE6" opacity="0.85">${esc(l)}</text>`);
+    const c = o.crackT != null ? F(o.crackT, 0.6) : 1; s += `<path d="M400 520 L600 470 L700 560 L900 500 L1000 590 L1200 540" stroke="#FFD640" stroke-width="9" fill="none" stroke-dasharray="1000" stroke-dashoffset="${1000 * (1 - c)}"/>`;
+    if (o.tag) s += AL.tag(800, 690, o.tag, 46, '#FFD640', '#1E2228', P(o.tagT ?? T + 0.4));
+  }
+  if (k === 'gov') { // generic government building; envelope flies in at o.sendT
+    s += bg('#BFE0F4') + `<rect y="680" width="1600" height="220" fill="#C9C2B0"/><path d="M380 260 L800 110 L1220 260 Z" fill="#EDE8DC" stroke="#C9C2B0" stroke-width="6"/><rect x="400" y="260" width="800" height="40" fill="#DDD6C6"/>${[0, 1, 2, 3, 4, 5].map(i => `<rect x="${440 + i * 140}" y="300" width="50" height="330" fill="#F4F0E6"/>`).join('')}<rect x="380" y="630" width="840" height="50" fill="#DDD6C6"/><rect x="360" y="680" width="880" height="30" fill="#CFC8B6"/>`;
+    s += AL.tag(800, 205, o.label || 'GOVERNMENT', 32, '#2E3A5A', '#fff', 1);
+    if (o.sendT != null) { const p = easeOut(F(o.sendT, 1.1)); s += `<g transform="translate(${lerp(1700, 800, p)} ${lerp(820, 470, p) - Math.sin(p * 3.14) * 150}) rotate(${(1 - p) * 30}) scale(${1 - 0.4 * p})"><rect x="-90" y="-60" width="180" height="120" fill="#fff" stroke="#9AA0A8" stroke-width="4"/><path d="M-90 -60 L0 10 L90 -60" stroke="#9AA0A8" stroke-width="4" fill="none"/><circle cy="10" r="18" fill="#C8302A"/></g>`; }
+    if (o.tag) s += AL.tag(800, 740, o.tag, 46, '#1E2A44', '#FFD640', P(o.tagT ?? T + 0.4));
+  }
+  if (k === 'statement') { // joint statement paper; stamp at o.stampT; check line at o.whT
+    s += bg('#7A5A3A') + `<rect y="660" width="1600" height="240" fill="#5E4428"/><g transform="rotate(-2 800 420)"><rect x="420" y="60" width="760" height="760" fill="#FBF8F0"/>${AL.T(800, 150, 40, '#1E2A44', 'JOINT STATEMENT', 900)}${AL.T(800, 200, 30, '#5A6270', 'SATURDAY, DECEMBER 5', 700)}`;
+    for (let i = 0; i < 7; i++) s += `<rect x="480" y="${250 + i * 44}" width="${640 - (i % 3) * 90}" height="14" rx="7" fill="#D6DAE2"/>`;
+    if (o.stampT != null) { const p = P(o.stampT, 0.25); s += `<g transform="translate(800 640) rotate(-8) scale(${2 - p})" opacity="${p}"><rect x="-300" y="-70" width="600" height="140" rx="14" fill="none" stroke="#2E8A4E" stroke-width="12"/>${AL.T(0, -8, 40, '#2E8A4E', 'NOT AN IMMEDIATE', 900)}${AL.T(0, 44, 40, '#2E8A4E', 'THREAT', 900)}</g>`; }
+    s += '</g>'; if (o.whT != null) s += AL.tag(800, 770, 'WHITE HOUSE: AGREED  ✓', 40, '#1E2A44', '#3EDC8A', P(o.whT));
+  }
+  if (k === 'nsa') { // government code experts at screens (generic people), plain label NSA
+    s += bg('#26324A') + `<rect y="600" width="1600" height="300" fill="#1A2236"/>`;
+    for (let i = 0; i < 3; i++) s += AL.screen(140 + i * 480, 90, 400, 240, t, ['#2E6AB0', '#3A8A6A', '#6A4AC0'][i]);
+    for (let i = 0; i < 3; i++) { const x = 340 + i * 480; s += PL.person(x, 700, 0.7, 50 + i, t, false) + `<rect x="${x - 170}" y="640" width="340" height="60" fill="#3A4660"/>`; }
+    s += AL.tag(800, 400, o.label || 'NSA: CODE EXPERTS', 40, '#F4EFE2', '#1E2A44', 1);
+    if (o.tag) s += AL.tag(800, 740, o.tag, 48, '#FFD640', '#1E2228', P(o.tagT ?? T + 0.4));
+  }
+  if (k === 'globe') { // computers around the world linked; keys float over coins at o.keyT
+    s += bg('#14224A'); for (let i = 0; i < 60; i++) s += `<circle cx="${hash(i) * 1600}" cy="${hash(i + 40) * 900}" r="2" fill="#fff" opacity="0.5"/>`;
+    s += `<circle cx="800" cy="460" r="300" fill="#2E6AB0"/><path d="M620 300 q80 -40 140 20 q40 60 -20 100 q-60 30 -100 -20 Z M860 440 q90 -30 130 40 q10 90 -80 110 q-70 -10 -50 -150 Z M600 520 q50 20 40 80 q-40 30 -70 -20 Z" fill="#3EA86A"/>`;
+    const pts = [...Array(9)].map((_, i) => [800 + Math.cos(i * 0.7 + t * 0.15) * 430, 460 + Math.sin(i * 0.7 + t * 0.15) * 330]);
+    pts.forEach(([x, y], i) => { const [x2, y2] = pts[(i + 1) % 9]; s += `<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" stroke="#7FD0FF" stroke-width="3" opacity="0.5"/>`; });
+    pts.forEach(([x, y], i) => { s += `<g transform="translate(${x} ${y}) scale(0.32)"><rect x="-150" y="-110" width="300" height="200" rx="16" fill="#D6DAE2"/><rect x="-125" y="-90" width="250" height="150" fill="#1E3466"/></g>` + AL.coin(x + 46, y - 46, 26); });
+    if (o.keyT != null) pts.forEach(([x, y], i) => { const p = P(o.keyT + i * 0.08); s += `<g transform="translate(${x + 46} ${y - 96}) scale(${0.5 * p})" opacity="${p > 0.01 ? 1 : 0}"><circle r="30" fill="none" stroke="#FFD640" stroke-width="14"/><rect x="24" y="-8" width="90" height="16" fill="#FFD640"/></g>`; });
+    if (o.tag) s += AL.tag(800, 740, o.tag, 46, '#F4EFE2', '#1E2A44', P(o.tagT ?? T + 0.3));
+  }
+  if (k === 'chart') { // $60,000 (Wed) -> $40,907 (Sat), red line draws at o.dropT
+    s += bg('#101828'); for (let i = 0; i < 6; i++) s += `<line x1="160" y1="${180 + i * 100}" x2="1480" y2="${180 + i * 100}" stroke="#24304A" stroke-width="2"/>`;
+    const c = o.dropT != null ? F(o.dropT, 1.4) : 1, path = 'M200 230 L420 250 L640 300 L860 320 L1020 330 L1180 520 L1300 640 L1440 690';
+    s += `<path d="${path}" stroke="#FF5A5A" stroke-width="12" fill="none" stroke-linejoin="round" stroke-dasharray="1700" stroke-dashoffset="${1700 * (1 - c)}"/>`;
+    s += AL.T(300, 800, 30, '#9FB0D6', 'EARLY NOV', 800) + AL.T(1020, 800, 30, '#9FB0D6', 'WEDNESDAY', 800) + AL.T(1400, 800, 30, '#9FB0D6', 'SATURDAY', 800);
+    s += AL.tag(1020, 270, '$60,000', 44, '#1E2A44', '#fff', F(o.dropT ?? T, 0.3) > 0.5 ? 1 : 0) + AL.tag(1300, 730, '$40,907', 56, '#FF5A5A', '#fff', P((o.dropT ?? T) + 1.4));
+    s += `<g transform="translate(1060 170)">${AL.coin(0, 0, 44)}</g>${AL.T(1280, 186, 44, '#fff', 'ONE BITCOIN', 900)}`;
+  }
+  if (k === 'sell') { // scared crowd runs to a big SELL button
+    s += bg('#F2E6CC') + `<rect y="700" width="1600" height="200" fill="#C9B898"/><rect x="1180" y="300" width="300" height="140" rx="70" fill="#E8303A"/>${AL.T(1330, 392, 70, '#fff', 'SELL')}<rect x="1300" y="440" width="60" height="260" fill="#9AA0A8"/>`;
+    for (let i = 0; i < 7; i++) { const ph = clamp((t - T) * 0.35 + i * 0.05, 0, 1), x = lerp(60 + i * 110, 560 + i * 90, ph) + Math.sin(t * 9 + i) * 4; s += fig({ who: 'bg' + (60 + i), x, y: 860 - (i % 2) * 24, s: 1.0, pose: 'wide', expr: 'shock', noRim: true, seed: 60 + i, ...LOOK[['stuA', 'stuB', 'stuC', 'stuD', 'stuE'][i % 5]] }, t); }
+    if (o.tag) s += AL.tag(560, 200, o.tag, 46, '#1E2A44', '#FFD640', P(o.tagT ?? T + 0.3));
+  }
+  if (k === 'pizza') { // cafeteria pizza nobody wants
+    s += bg('#E6E0CC') + `<rect y="640" width="1600" height="260" fill="#B8B0A0"/><rect x="300" y="520" width="1000" height="40" fill="#8A7A64"/>`;
+    s += `<g transform="translate(800 500)"><rect x="-260" y="-30" width="520" height="40" rx="10" fill="#9AB0C8"/><path d="M-200 -30 L0 -260 L200 -30 Z" fill="#F2C060" stroke="#C88A30" stroke-width="10"/>${[[-60, -90], [40, -120], [0, -190], [80, -70]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="22" fill="#C8463A"/>`).join('')}</g>`;
+    const e = o.ewT != null ? P(o.ewT) : 0; s += AL.tag(800, 220, '"EW!"', 70, '#fff', '#C8302A', e);
+    if (o.fineT != null) s += AL.tag(800, 750, '(IT\'S FINE.)', 46, '#1E2A44', '#3EDC8A', P(o.fineT));
+  }
+  if (k === 'boss') { // company boss points at a calendar FRIDAY
+    s += bg('#DCE6EE') + `<rect y="680" width="1600" height="220" fill="#8A7A64"/><rect x="900" y="140" width="420" height="380" rx="10" fill="#fff" stroke="#9AA0A8" stroke-width="6"/><rect x="900" y="140" width="420" height="90" fill="#C8302A"/>${AL.T(1110, 205, 50, '#fff', 'FRIDAY')}${AL.T(1110, 400, 160, '#1E2A44', '5')}`;
+    if (o.doneT != null) s += `<path d="M960 300 l90 90 l170 -190" stroke="#3EA86A" stroke-width="30" fill="none" opacity="${P(o.doneT)}"/>`;
+    s += AL.tag(1110, 600, 'NEW LOCKS BY FRIDAY', 40, '#1E2A44', '#FFD640', P(T + 0.3));
+  }
+  if (k === 'planet') { // whole planet group project: many tiny people arguing
+    s += bg('#14224A') + `<circle cx="800" cy="980" r="620" fill="#2E6AB0"/><path d="M480 520 q120 -60 220 10 q80 70 -20 120 q-120 10 -200 -130 Z M900 470 q140 -20 200 60 q-20 110 -160 80 Z" fill="#3EA86A"/>`;
+    for (let i = 0; i < 26; i++) { const a = -2.6 + i * 0.2, x = 800 + Math.cos(a) * 640, y = 980 + Math.sin(a) * 640; s += `<g transform="translate(${x} ${y}) rotate(${a * 57.3 + 90})">${fig({ who: 'bg' + (80 + i), x: 0, y: 0, s: 0.28, pose: i % 3 ? 'point' : 'shrug', expr: 'flat', noRim: true, seed: 80 + i }, t)}</g>`; if (i % 4 === 1) s += `<g transform="translate(${x + Math.cos(a) * 110} ${y + Math.sin(a) * 110})"><circle r="30" fill="#fff"/>${AL.T(0, 14, 40, '#1E2A44', ['?', '!', 'NO', '??'][i % 4])}</g>`; }
+    s += AL.tag(800, 190, o.label || 'THOUSANDS MUST AGREE', 50, '#FFD640', '#1E2228', P(T + 0.3));
+  }
+  if (k === 'forecast') { // one big bank's guess for next year: bar cut in half at o.cutT
+    s += bg('#F4EFE2'); const c = o.cutT != null ? easeOut(F(o.cutT, 0.6)) : 0;
+    s += AL.T(800, 200, 44, '#1E2A44', "ONE BIG BANK'S GUESS FOR 2027", 900) + `<rect x="600" y="${300 + 360 * 0.5 * c}" width="400" height="${360 * (1 - 0.5 * c)}" fill="#F2A93B"/><rect x="560" y="660" width="480" height="10" fill="#1E2A44"/>`;
+    s += AL.tag(800, 280 + 180 * c, c > 0.5 ? '$100,000' : '$200,000', 56, '#1E2A44', '#FFD640', 1);
+    if (c > 0) s += `<path d="M560 ${480} L1040 ${480}" stroke="#E8303A" stroke-width="8" stroke-dasharray="20 14" opacity="${1 - c}"/>` + AL.tag(800, 740, 'CUT IN HALF', 46, '#E8303A', '#fff', P(o.cutT + 0.4));
+  }
+  if (k === 'newlock') { // shiny new lock; a big future computer fires a beam that bounces at o.hitT
+    s += bg('#1E2A44'); for (let i = 0; i < 40; i++) s += `<circle cx="${hash(i) * 1600}" cy="${hash(i + 9) * 900}" r="2" fill="#9FD8FF" opacity="0.4"/>`;
+    s += `<ellipse cx="1000" cy="470" rx="300" ry="280" fill="#9FD8FF" opacity="0.12"/>` + AL.lock(1000, 480, 1.0, { fresh: true });
+    s += `<g transform="translate(300 480)"><rect x="-160" y="-260" width="320" height="520" rx="20" fill="#3A4660" stroke="#9FB0D6" stroke-width="6"/>${[...Array(8)].map((_, i) => `<circle cx="${-90 + (i % 4) * 60}" cy="${-190 + Math.floor(i / 4) * 60}" r="14" fill="${hash(i + Math.floor(t * 4)) > 0.5 ? '#3EDC8A' : '#FF6B6B'}"/>`).join('')}${AL.T(0, 120, 34, '#9FD8FF', 'FUTURE', 900)}${AL.T(0, 165, 34, '#9FD8FF', 'SUPER COMPUTER', 900)}</g>`;
+    if (o.hitT != null && t > o.hitT) { const p = F(o.hitT, 0.4); s += `<line x1="470" y1="400" x2="${lerp(470, 820, p)}" y2="400" stroke="#FF5AE0" stroke-width="14"/>`; if (p >= 1) s += `<line x1="820" y1="400" x2="${lerp(820, 600, F(o.hitT + 0.4, 0.4))}" y2="${lerp(400, 120, F(o.hitT + 0.4, 0.4))}" stroke="#FF5AE0" stroke-width="10" opacity="0.8"/><circle cx="820" cy="400" r="${40 + 20 * Math.sin(t * 20)}" fill="#FFF" opacity="0.6"/>` + AL.tag(1000, 760, 'BOUNCES RIGHT OFF', 46, '#3EDC8A', '#1E2228', P(o.hitT + 0.5)); }
+    if (o.label) s += AL.tag(1000, 190, o.label, 44, '#CFE6FF', '#1E2A44', P(T + 0.2));
+  }
+  if (k === 'cal2027') { // calendar 2027 circled, 8 office buildings with HURRY flags at o.flagT
+    s += bg('#BFE0F4') + `<rect y="700" width="1600" height="200" fill="#9AA0A8"/>`;
+    s += `<rect x="560" y="90" width="480" height="380" rx="12" fill="#fff" stroke="#9AA0A8" stroke-width="6"/><rect x="560" y="90" width="480" height="90" fill="#2E6AB0"/>${AL.T(800, 155, 50, '#fff', '2027')}${[...Array(12)].map((_, i) => `<rect x="${600 + (i % 4) * 105}" y="${210 + Math.floor(i / 4) * 80}" width="85" height="60" rx="6" fill="${i < 6 ? '#DCEBFA' : '#F0F2F6'}"/>`).join('')}<ellipse cx="800" cy="320" rx="250" ry="150" fill="none" stroke="#E8303A" stroke-width="10" stroke-dasharray="1300" stroke-dashoffset="${1300 * (1 - F(o.circT ?? T + 0.3, 0.6))}"/>`;
+    s += AL.tag(1250, 300, 'FIRST HALF OF 2027', 34, '#1E2A44', '#FFD640', P(o.circT ?? T + 0.3));
+    if (o.flagT != null) for (let i = 0; i < 8; i++) { const x = 100 + i * 200, h = 120 + (i % 3) * 30, p = P(o.flagT + i * 0.1); s += `<rect x="${x - 60}" y="${700 - h}" width="120" height="${h}" fill="${['#8A93A6', '#A6AEBE', '#7A8496'][i % 3]}"/><g transform="translate(${x} ${700 - h}) scale(${p})" opacity="${p > 0.01 ? 1 : 0}"><rect x="-3" y="-90" width="6" height="90" fill="#3A4660"/><path d="M3 -90 h${60 + Math.sin(t * 6 + i) * 6} l-10 20 l10 20 h-${60 + Math.sin(t * 6 + i) * 6} Z" fill="#E8303A"/><text x="34" y="-64" text-anchor="middle" font-family="${SX.font}" font-weight="900" font-size="14" fill="#fff">HURRY</text></g>`; }
+  }
+  if (k === 'unknown') { // notebook fills with ??? at o.ts; lines: which locks, when, details
+    s += bg('#E9DCC4') + `<rect y="700" width="1600" height="200" fill="#8A6A48"/><g transform="rotate(-2 800 420)"><rect x="380" y="70" width="840" height="700" rx="10" fill="#FFF8E4"/>${[...Array(9)].map((_, i) => `<line x1="420" y1="${170 + i * 66}" x2="1180" y2="${170 + i * 66}" stroke="#BFD8F0" stroke-width="3"/>`).join('')}<line x1="480" y1="70" x2="480" y2="770" stroke="#F0A0A0" stroke-width="3"/>`;
+    const L = ['WHICH LOCKS?', 'WHEN FOUND?', 'THE DETAILS?']; (o.ts || [T + 0.2, T + 1, T + 1.8]).forEach((tt, i) => { const p = F(tt, 0.4); s += `<text x="520" y="${230 + i * 150}" font-family="Comic Sans MS, Arial" font-weight="700" font-size="60" fill="#2E3A6E" opacity="${p}">${esc(L[i])}</text><text x="1060" y="${230 + i * 150}" font-family="Comic Sans MS, Arial" font-weight="700" font-size="80" fill="#C8302A" opacity="${F(tt + 0.4, 0.3)}">???</text>`; });
+    s += '</g>';
+  }
+  if (k === 'secret') { // wobbly door covered with a SECRET sheet; a robber peeks at o.peekT
+    s += bg('#BFE0F4') + `<rect y="640" width="1600" height="260" fill="#9AB07A"/><rect x="300" y="60" width="1000" height="640" fill="#E4D6BC"/><rect x="620" y="200" width="300" height="500" fill="#B5733E"/><path d="M590 180 L950 190 L960 720 L600 710 Z" fill="#F4F4F2" stroke="#C8C8C8" stroke-width="4"/>${AL.T(775, 460, 64, '#C8302A', 'SECRET')}`;
+    if (o.peekT != null) { const p = easeOut(F(o.peekT, 0.6)); s += `<g transform="translate(${lerp(1700, 1340, p)} 0)">${fig({ who: 'robber', x: 0, y: 900, s: 1.3, pose: 'idle', expr: 'flat', noRim: true, seed: 99, outfit: 'longcoat', coat: '#2E2E36', sleeve: '#2E2E36', cap: '#1E1E24' }, t)}<rect x="-70" y="${900 - 330 * 1.3 + 40}" width="140" height="26" rx="12" fill="#1E1E24"/></g>`; }
+  }
+  if (k === 'fridge') { // kitchen fridge with a sticky note password123; Mom tears it off at o.tearT
+    s += bg('#F2E2C4') + `<rect width="1600" height="900" fill="url(#plWall)"/><rect y="760" width="1600" height="140" fill="#B5885A"/><rect x="520" y="40" width="560" height="760" rx="30" fill="#E9EEF2" stroke="#B8C0C8" stroke-width="8"/><line x1="520" y1="330" x2="1080" y2="330" stroke="#B8C0C8" stroke-width="6"/><rect x="1020" y="120" width="20" height="160" rx="10" fill="#9AA0A8"/><rect x="1020" y="380" width="20" height="200" rx="10" fill="#9AA0A8"/>`;
+    s += `<rect x="600" y="400" width="140" height="100" fill="#8AC0E8"/><circle cx="900" cy="200" r="30" fill="#E8505B"/>`;
+    const tear = o.tearT != null ? easeOut(F(o.tearT, 0.5)) : 0;
+    s += `<g transform="translate(${800 + 500 * tear} ${470 + 300 * tear}) rotate(${-4 + 60 * tear})"><rect x="-170" y="-110" width="340" height="220" fill="#FFE86A"/>${AL.T(0, -20, 40, '#2E3A6E', 'WIFI + EMAIL', 800)}${AL.T(0, 50, 52, '#C8302A', 'password123', 900)}</g>`;
+    if (o.tag) s += AL.tag(800, 740, o.tag, 40, '#1E2A44', '#FFD640', P(o.tagT ?? T + 0.3));
+  }
+  return s + NW.vig();
 };
 </script></body></html>
