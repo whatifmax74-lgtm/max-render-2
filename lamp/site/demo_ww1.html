@@ -1,0 +1,61 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="lib.js"></script><script src="helpers.js"></script><script src="ww1.js"></script>
+<script>
+const VIG = `<defs><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05030a" stop-opacity="0.9"/></radialGradient><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b6"><feGaussianBlur stdDeviation="6"/></filter></defs>`;
+const post = (g, v) => (g || []).map(x => grade(x[0], x[1], x[2])).join('') + `<rect width="1920" height="1080" fill="url(#vig)" opacity="${v}"/>` + paper(.25) + grainF(.18);
+const S = {
+ sarajevo: t => sky('#d9c7a0', '#f2e4c4') + sunRays(1500, -100, '#fff0c0', .9) +
+   `<g filter="url(#b3)">` + facade(-40, 520, 640, 820, '#d8b98a', 1) + facade(480, 460, 560, 820, '#c9a77c', 2) + facade(940, 520, 700, 820, '#e0c79c', 3) + facade(1460, 520, 600, 820, '#cfae84', 4) + `</g>` +
+   `<g stroke="${INK}" stroke-width="4"><rect x="1480" y="690" width="460" height="130" fill="#6a3e26"/><text x="1710" y="740" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="#f0dca8" stroke="none">M. SCHILLER · DELIKATESSEN</text>${[...Array(8)].map((_, i) => `<path d="M${1480 + i * 58} 760 L${1538 + i * 58} 760 L${1532 + i * 58} 812 L${1486 + i * 58} 812Z" fill="${i % 2 ? '#e8dcc0' : '#9a2a22'}"/>`).join('')}</g>` +
+   flagAH(560, 440, .9, t) + flagAH(1090, 400, .9, t + 1) + flagAH(300, 470, .8, t + 2) +
+   cobbles(820, '#b89c74') + `<path d="M0 930 Q960 900 1920 930 M0 960 Q960 930 1920 960" stroke="#7a6a56" stroke-width="5" fill="none" opacity=".6"/>` +
+   `<path d="M0 300 Q960 340 1920 290 M0 330 Q960 370 1920 320" stroke="#2a2420" stroke-width="2" fill="none"/>` + treeB(1420, 840, .9) + lampPost(260, 860, .9) + lampPost(1300, 860, .9) +
+   crowdBack(-20, 1920, 860, .9, 5, '#6a5a4a') + crowdBack(30, 1920, 880, 1.05, 9, '#54443a') +
+   [[60,.42,'civ',{expr:'shock'}],[170,.4,'woman',{expr:'worried'}],[1560,.42,'civ',{expr:'neutral',hat:'boater'}],[1680,.4,'woman',{expr:'shock'}],[1800,.43,'civ',{expr:'shock',flip:true}]].map(([x,s,w,o])=>P(w,x,905,s,o)).join('') +
+   tourer(860, 1030, 1.18) + P('sophie', 470, 955, .66, { expr: 'worried' }) + P('archduke', 620, 958, .7, { expr: 'shock', headTilt: -4 }) + P('driver', 960, 950, .62, { expr: 'shock', headTilt: 8 }) + carFront(860, 1030, 1.18) +
+   dustMotes(t, 40) +
+   `<g>${tag('SARAJEVO · JUNE 28, 1914', 1)}${caption('WRONG STREET', 1).replace(/y="900"/,'y="60"').replace(/y="947"/,'y="107"')}</g>`,
+ princip: t => sky('#cdb894', '#e8d6b2') +
+   `<g filter="url(#b6)">` + facade(-100, 900, 1000, 1000, '#c8a67a', 11) + `<rect x="900" y="380" width="1100" height="640" fill="#6a3e26" stroke="${INK}" stroke-width="5"/><rect x="980" y="460" width="820" height="420" fill="#3e4a52" stroke="${INK}" stroke-width="5"/><text x="1390" y="440" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="48" fill="#f0dca8">DELIKATESSEN</text>${[...Array(10)].map((_, i) => `<path d="M${900 + i * 110} 300 L${1010 + i * 110} 300 L${1000 + i * 110} 380 L${910 + i * 110} 380Z" fill="${i % 2 ? '#e8dcc0' : '#9a2a22'}" stroke="${INK}" stroke-width="4"/>`).join('')}</g>` +
+   sunRays(300, -100, '#fff0c0', .7) +
+   P('princip', 760, 1200, 1.75, { expr: 'determined', pose: 'idle', headTilt: -3, rim: 'right' }) +
+   `<g opacity=".9" filter="url(#b6)">${tourer(1900, 1400, 1.8)}</g>` + dustMotes(t, 50) +
+   caption('GAVRILO PRINCIP, 19', 1),
+ london: t => sky('#c8c8c0', '#e4ddcc') +
+   `<g stroke="${INK}" stroke-width="4"><rect x="0" y="120" width="1920" height="720" fill="#9a5a42"/>${[...Array(26)].map((_, r) => `<path d="M0 ${130 + r * 28} L1920 ${130 + r * 28}" stroke="#7a4434" stroke-width="2"/>` + [...Array(30)].map((_, c) => `<line x1="${(c * 70 + (r % 2) * 35)}" y1="${130 + r * 28}" x2="${(c * 70 + (r % 2) * 35)}" y2="${158 + r * 28}" stroke="#7a4434" stroke-width="2"/>`).join('')).join('')}
+   <rect x="760" y="300" width="400" height="540" fill="#3a2a1e"/><rect x="790" y="330" width="340" height="510" fill="#5a3e28"/><rect x="700" y="230" width="520" height="70" fill="#2a2a2a"/><text x="960" y="278" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="40" fill="#e8d8a8" stroke="none">RECRUITING OFFICE</text>
+   <rect x="250" y="220" width="300" height="400" fill="#efe2bc"/><text x="400" y="300" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#9a2a22" stroke="none">YOUR</text><text x="400" y="355" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#9a2a22" stroke="none">COUNTRY</text><text x="400" y="410" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#9a2a22" stroke="none">NEEDS</text><text x="400" y="465" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="52" fill="#1e2a4a" stroke="none">YOU</text><text x="400" y="560" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#3a2a1e" stroke="none">ENLIST TODAY</text>
+   <rect x="1380" y="220" width="300" height="400" fill="#e8dcb8"/><rect x="1400" y="250" width="260" height="150" fill="#1e2a5a"/><path d="M1400 250 L1660 400 M1660 250 L1400 400" stroke="#f2ece0" stroke-width="22"/><path d="M1530 250 L1530 400 M1400 325 L1660 325" stroke="#f2ece0" stroke-width="34"/><path d="M1530 250 L1530 400 M1400 325 L1660 325" stroke="#b8302a" stroke-width="18"/><text x="1530" y="470" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="38" fill="#1e2a4a" stroke="none">FOR KING</text><text x="1530" y="515" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="38" fill="#1e2a4a" stroke="none">AND COUNTRY</text></g>` +
+   `<path d="M0 140 ${[...Array(12)].map((_, i) => `Q${i * 170 + 85} 210 ${i * 170 + 170} 140`).join(' ')}" stroke="#3a2a1e" stroke-width="3" fill="none"/>${[...Array(36)].map((_, i) => `<path d="M${i * 56 + 10} ${150 + Math.sin(i / 3 * Math.PI) * 24 * 0 + (i % 3 === 1 ? 28 : 12)} l22 0 l-11 30Z" fill="${['#b8302a', '#f2ece0', '#1e2a5a'][i % 3]}" stroke="${INK}" stroke-width="2"/>`).join('')}` +
+   `<rect x="0" y="840" width="1920" height="240" fill="#8a7e6c"/><path d="M0 840 L1920 840" stroke="${INK}" stroke-width="6"/>` + [[560,.62],[650,.6],[1080,.62],[1170,.6]].map(([x,s],i)=>P('civ',x,900,s,{expr:i%2?'happy':'smile',hat:i==1?'boater':'flatcap',capCol:['#3e3a40','#5a4a36','#4a4a3a','#6a5a48'][i]})).join('') + 
+   P('civ', 1700, 990, .8, { expr: 'smile', capCol: '#4a4a52' }) + P('civ', 1500, 1000, .82, { expr: 'happy', hat: 'boater' }) + P('civ', 300, 990, .8, { expr: 'smile', flip: true }) + P('civ', 120, 1000, .84, { expr: 'happy', hat: 'boater', flip: true }) +
+   P('civ', 1250, 1010, .86, { expr: 'neutral', capCol: '#6a5a40' }) +
+   P('roman', 900, 1060, 1.05, { expr: 'happy', pose: 'wave', walk: .3, hat: 'flatcap', hairStyle: 'none', look: { shirt: '#e3dccb', trousers: '#4b3a2c', shoes: '#1f1610' }, roman: false }) +
+   tag('LONDON · AUGUST 1914', 1) + caption('"OVER BY CHRISTMAS"', 1),
+ truce: t => sky('#0e1630', '#2a3456') + [...Array(70)].map((_, i) => `<circle cx="${hash(i) * 1920}" cy="${hash(i + 4) * 520}" r="${1 + hash(i + 2) * 2}" fill="#fff" opacity="${.4 + hash(i + 8) * .5}"/>`).join('') +
+   `<circle cx="1560" cy="170" r="60" fill="#f2ecd8"/><circle cx="1560" cy="170" r="150" fill="#f2ecd8" opacity=".08"/>` +
+   `<path d="M0 640 Q480 610 960 630 Q1440 650 1920 620 L1920 1080 L0 1080Z" fill="#c8d0dc"/>` + sandbags(0, 1920, 650, 2, '#8a8a84') +
+   [180, 520, 860, 1240, 1600].map((x, i) => xtree(x, 590, .8, t + i)).join('') + `<g opacity=".55">${wire(0, 1920, 760, '#1a1e2a')}</g>` + [180, 520, 860, 1240, 1600].map(x => `<circle cx="${x}" cy="545" r="70" fill="#ffcf6a" opacity=".25" filter="url(#b6)"/>`).join('') +
+   `<g opacity=".95">${[...Array(30)].map((_, i) => `<ellipse cx="${hash(i + 30) * 1920}" cy="${700 + hash(i + 40) * 300}" rx="${40 + hash(i) * 80}" ry="10" fill="#e8eef6" opacity=".5"/>`).join('')}</g>` +
+   P('fritz', 980, 880, .62, { expr: 'smile', pose: 'stretch' }) +
+   `<path d="M0 900 L1920 900 L1920 1080 L0 1080Z" fill="#4a4438"/>` + sandbags(0, 1920, 1080, 3, '#6a6050') +
+   P('tommy', 1460, 1330, 1.25, { expr: 'shock', rim: 'left', rimColor: '#ffd890' }) + sandbags(1100, 1920, 1080, 1, '#5a5244') +
+   grade('#2a3a66', .35, 'multiply') + tag('BELGIUM · DECEMBER 24, 1914', 1) + caption('SILENT NIGHT', 1),
+ somme: t => sky('#e09a5e', '#f4d4a0') + `<circle cx="760" cy="420" r="110" fill="#ffe4b0" opacity=".9"/>` +
+   `<g opacity=".7">${crowdBack(0, 1920, 520, .5, 3, '#6a4a3a')}</g><rect x="0" y="470" width="1920" height="200" fill="#f0c890" opacity=".55"/>` +
+   `<rect x="0" y="420" width="1920" height="70" fill="#7a5e40"/>` + sandbags(-20, 1940, 470, 2, '#9a8058') +
+   `<g stroke="${INK}" stroke-width="4">${[...Array(12)].map((_, i) => `<rect x="0" y="${490 + i * 40}" width="1920" height="40" fill="${i % 2 ? '#6a4e32' : '#5e442c'}"/>`).join('')}${[...Array(10)].map((_, i) => `<rect x="${i * 200 + 40}" y="480" width="24" height="600" fill="#4a3420"/>`).join('')}</g>` +
+   [300, 1150, 1650].map(x => `<g stroke="${INK}" stroke-width="5"><path d="M${x} 1000 L${x + 60} 380 M${x + 90} 1000 L${x + 150} 380" stroke="#8a6a44" stroke-width="16"/>${[...Array(8)].map((_, i) => `<line x1="${x + 8 + i * 7}" y1="${920 - i * 76}" x2="${x + 98 + i * 7}" y2="${920 - i * 76}" stroke="#8a6a44" stroke-width="12"/>`).join('')}</g>`).join('') +
+   `<g opacity=".8">${P('tommyB', 1700, 880, .55, { expr: 'worried', flip: true, pose: 'hold' })}${P('tommyB', 380, 900, .55, { expr: 'worried', pose: 'hold' })}</g>` +
+   `<rect x="0" y="960" width="1920" height="120" fill="#3a2c1e"/>${[...Array(12)].map((_, i) => `<rect x="${i * 170}" y="980" width="150" height="20" fill="#7a5a38" stroke="${INK}" stroke-width="3"/>`).join('')}` +
+   P('officer', 640, 1180, 1.05, { expr: 'determined', pose: 'point' }) + `<g transform="translate(652,762)"><rect x="-6" y="0" width="60" height="18" rx="8" fill="#c8c8c0" stroke="${INK}" stroke-width="3"/></g>` +
+   P('tommyB', 1260, 1290, 1.35, { expr: 'worried', rim: 'left', rimColor: '#ffc078', pose: 'carry' }) + rifle(1040, 1080, 1.05, -38) +
+   `<rect width="1920" height="1080" fill="#f4d4a0" opacity=".08"/>` + dustMotes(t, 30, '#ffe0b0') +
+   tag('THE SOMME · JULY 1, 1916 · 7:30 AM', 1) + caption('THE WHISTLES BLOW', 1),
+};
+const G = { sarajevo: [WARM, .7], princip: [WARM, .75], london: [[['#ffd0a0', .12, 'soft-light']], .7], truce: [null, .8], somme: [[['#ff9a50', .18, 'soft-light']], .75] };
+window.show = (k, t) => { document.getElementById('svg').innerHTML = VIG + S[k](t || 1) + post(G[k][0], G[k][1]); };
+</script></body></html>
