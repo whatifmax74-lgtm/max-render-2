@@ -189,12 +189,12 @@ const K = {
   },
   O(t, s) {   // icon circles over the previous picture, no host (Lamplight's 2nd card)
     if (s.img) { cover(img(s.img), t, s, s); dim(.62); } else if (s.clip) { X.clearRect(0, 0, W, H); dim(.62); } else cardBg(t);
-    (s.icons || []).forEach(ic => icon(ic[1], ic[2], ic[3], ic[4] ?? 260, ic[0], t, { label: ic[5], circle: true, args: ic.args }));
+    (s.icons || []).forEach(ic => icon(ic[1], ic[2], ic[3], ic[4] ?? 260, ic[0], t, { label: ic[5], circle: ic[6] !== false, args: ic.args }));
   },
   S(t, s) { streetBg(t); SK[s.kind](t, s); vignette(.25); },
   T(t, s) { cardBg(t, '#1d2440', '#0b0f1c'); const k = (t - s.t0) / .4;
     txt(s.a, W / 2, H / 2 - 70, { fs: 120, sc: back(k), c: '#fff', st: 20 }); txt(s.b, W / 2, H / 2 + 80, { fs: 64, sc: back(k - .5), c: YEL, st: 14 });
-    stick(W / 2 + 640, 640, 1.2, MAXO(t, { expr: 'happy', look: -.8, legs: false })); },
+    if (!s.noMax) stick(W / 2 + 640, 640, 1.2, MAXO(t, { expr: 'happy', look: -.8, legs: false })); },
   G(t, s) { GK[s.kind](t, s); },
 };
 // skits
