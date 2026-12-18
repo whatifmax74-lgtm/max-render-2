@@ -40,6 +40,17 @@ for f in src_img:
     s, d = os.path.join(B, 'img', f), os.path.join(SITE, 'img', f)
     if f.endswith('.jpg') and (not os.path.exists(d) or os.path.getmtime(s) > os.path.getmtime(d)): shutil.copy2(s, d)
 
+# 1b. video B-roll clips (Max Explains engine): mirror build/clips/*.webm -> site/clips (no-op for Lamplight builds)
+CL = os.path.join(SITE, 'clips'); src_cl = os.path.join(B, 'clips')
+if os.path.isdir(src_cl) or os.path.isdir(CL):
+    os.makedirs(CL, exist_ok=True)
+    want_cl = set(f for f in os.listdir(src_cl) if f.endswith('.webm')) if os.path.isdir(src_cl) else set()
+    for f in os.listdir(CL):
+        if f not in want_cl: os.remove(os.path.join(CL, f))
+    for f in want_cl:
+        s, d = os.path.join(src_cl, f), os.path.join(CL, f)
+        if not os.path.exists(d) or os.path.getmtime(s) > os.path.getmtime(d): shutil.copy2(s, d)
+
 # 2. job: 30-s chunks per part (same chunking as rq23v5.py)
 chunks = []
 if a.test:
