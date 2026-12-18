@@ -41,7 +41,7 @@ function dim(a) { X.fillStyle = `rgba(8,10,18,${a})`; X.fillRect(0, 0, W, H); }
 function txt(s, x, y, o = {}) {
   X.save(); X.font = `${o.w || 900} ${o.fs || 60}px ${o.f || BF}`; X.textAlign = o.al || 'center'; X.textBaseline = 'middle';
   if (o.rot) { X.translate(x, y); X.rotate(o.rot); x = 0; y = 0; }
-  if (o.sc && o.sc !== 1) { X.translate(x, y); X.scale(o.sc, o.sc); x = 0; y = 0; }
+  if (o.sc !== undefined && o.sc !== 1) { if (o.sc <= 0.001) { X.restore(); return; } X.translate(x, y); X.scale(o.sc, o.sc); x = 0; y = 0; }
   if (o.st !== 0) { X.lineJoin = 'round'; X.lineWidth = o.st || (o.fs || 60) * .16; X.strokeStyle = o.sc2 || INK; X.strokeText(s, x, y); }
   X.fillStyle = o.c || '#fff'; X.fillText(s, x, y); X.restore();
 }
