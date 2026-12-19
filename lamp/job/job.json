@@ -1,13 +1,19 @@
 {
- "page": "noirp.html",
+ "page": "ep34v5.html",
  "chunks": [
   [
    "p0",
    0.0,
-   111.6
+   30.0
   ]
  ],
  "crf": 20,
- "maps": [],
- "stamp": "20261219-010059"
+ "maps": [
+  "bm15_afr.jpg",
+  "bm15_cmed.jpg",
+  "bm15_med.jpg",
+  "bm15_sic.jpg",
+  "bm15_wsic.jpg"
+ ],
+ "stamp": "20261219-235034"
 }
