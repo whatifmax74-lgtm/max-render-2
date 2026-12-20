@@ -54,7 +54,7 @@ jobs:
         with:
           name: chunk-${{ matrix.k }}
           path: lamp/chunk_*.mp4
-          retention-days: 3
+          retention-days: 1
           compression-level: 0
 
   join:
@@ -79,5 +79,5 @@ jobs:
         with:
           name: video_only
           path: video_only.mp4
-          retention-days: 3
+          retention-days: 1
           compression-level: 0

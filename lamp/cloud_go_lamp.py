@@ -97,6 +97,10 @@ for _try in range(5):   # big downloads can drop on a slow line
     log('download failed, retrying...'); shutil.rmtree(dl, ignore_errors=True); os.makedirs(dl); time.sleep(15)
 else: sys.exit('download failed 5 times')
 vid = os.path.join(dl, 'video_only.mp4')
+# free the GitHub storage right away: this run's pieces are on the laptop now
+_ids = subprocess.run([GH, 'api', f'repos/{repo}/actions/runs/{rid}/artifacts', '--jq', '.artifacts[].id'], capture_output=True, text=True).stdout.split()
+for _i in _ids: subprocess.run([GH, 'api', '-X', 'DELETE', f'repos/{repo}/actions/artifacts/{_i}'], capture_output=True)
+log(f'deleted {len(_ids)} GitHub artifacts of this run')
 if a.test:
     dst = os.path.join(os.path.dirname(os.path.abspath(a.final)), 'cloud_test.mp4'); shutil.copy(vid, dst)
 else:
