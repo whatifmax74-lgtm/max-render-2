@@ -225,7 +225,7 @@ function figure(x, y, s, o = {}) {
 function note(s, t0, t, x, y, o = {}) {   // typed text on a dark plate, readable on every photo look
   if (t < t0) return; const size = o.size || 40, w = tw(s, { size, font: 'Courier Prime', weight: 400, spacing: 2 }) + 44, k = easeOut(prog(t, t0, t0 + 0.35));
   ctx.save(); ctx.fillStyle = 'rgba(8,10,12,0.82)'; ctx.fillRect(x - 22, y - size * 0.95, w * k, size * 1.32); ctx.fillStyle = ACC; ctx.fillRect(x - 22, y - size * 0.95, 6, size * 1.32); ctx.restore();
-  typeText(s, t0 + 0.05, t, x, y, o);
+  typeText(s, t0, t, x, y, { cps: 0.028, ...o });   // finishes with the spoken words
 }
 function foot(t, t0) { const k = prog(t, t0 - 0.2, t0 + 0.4), g = ctx.createLinearGradient(0, H - 520, 0, H); g.addColorStop(0, 'rgba(5,6,8,0)'); g.addColorStop(0.55, `rgba(5,6,8,${0.72 * k})`); g.addColorStop(1, `rgba(5,6,8,${0.9 * k})`); ctx.fillStyle = g; ctx.fillRect(0, H - 520, W, 520); }
 function lampGlow(x, y, r, a) { ctx.save(); ctx.globalCompositeOperation = 'screen'; const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(255,205,130,${a})`); g.addColorStop(0.3, `rgba(255,170,85,${a * 0.4})`); g.addColorStop(1, 'rgba(255,150,60,0)'); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, 2 * r, 2 * r); ctx.restore(); }
@@ -333,7 +333,7 @@ function build() {
   const fi = at('a filthy battered');
   S(fi - 0.3, PH, ph('thomas_paris', { s0: 1.02, s1: 1.12, fy0: 0.45, labels: [['THE THOMAS FLYER · PARIS, 31 JULY 1908', fi + 0.7, 80, H - 170, 0, 30]] }));
   const bd = at('its body is');
-  S(bd - 0.25, PH, ph('paris_car', { s1: 1.14, fy0: 0.45, fx: (t) => { note('DENTED', at('dented') - 0.05, t, 80, 150, { size: 64 }); note('CAKED IN MUD', at('mud and') - 0.05, t, 80, 246, { size: 64 }); note('SIGNED BY STRANGERS', at('signatures') - 0.05, t, 80, 342, { size: 64 }); }, dark: 0.12 }));
+  S(bd - 0.25, PH, ph('paris_car', { s1: 1.14, fy0: 0.45, fx: (t) => { note('DENTED', at('dented') - 0.05, t, 80, 150, { size: 64 }); note('CAKED IN MUD', at('mud and') - 0.05, t, 80, 246, { size: 64 }); note('SIGNED BY STRANGERS', at('signatures') - 0.2, t, 80, 342, { size: 64 }); }, dark: 0.12 }));
   const cr = at('the crowds are');
   S(cr - 0.25, PH, ph('paris_crowd', { fx0: 0.35, fx1: 0.6, s1: 1.12, fx: (t) => { const q = at('long live the'); note('“LONG LIVE', q - 0.05, t, 80, 160, { size: 78 }); note('THE AMERICAN CAR!”', q + 0.6, t, 80, 278, { size: 78 }); } }));
   const dr = at('driven here from');
@@ -351,17 +351,17 @@ function build() {
   const po = at('and then a policeman');
   S(po - 0.25, gendarme, { step: po + 0.7, stop: at('into the road') + 0.6 });
   const ar = at('he is under');
-  S(ar - 0.35, arrestCard, { st: at('arrest') - 0.05, off: at('no headlight') - 0.1 });
+  S(ar - 0.35, arrestCard, { st: at('arrest') - 0.05, off: at('his car has') });
   const bt = at('but that is not');
   S(bt - 0.2, PH, ph('thomas_paris', { s0: 1.25, s1: 1.16, fy0: 0.4, dark: 0.45, filter: 'grayscale(1) contrast(1.2) brightness(0.7)', fx: (t) => note('THE STRANGEST PART:', at('the strangest part is'), t, 80, H - 150, { size: 64 }) }));
   const an = at('another car had');
   S(an - 0.25, PH, ph('protos_ny', { fx0: 0.45, fy0: 0.35, fy1: 0.5, s1: 1.13, labels: [['THE PROTOS · GERMANY  (PHOTO: NEW YORK, FEBRUARY 1908)', an + 0.4, 80, 80, 0, 28]], fx: (t) => { foot(t, at('four days') - 0.05); bigNum('4 DAYS', 'EARLIER', at('four days') - 0.05, t, { size: 170, y: H - 230, subColor: '#ffd9b0' }); } }));
   const fs = at('it had crossed');
-  S(fs - 0.25, PH, ph('protos_ny', { fx0: 0.55, fy0: 0.6, fy1: 0.5, s0: 1.3, s1: 1.2, dark: 0.3, fx: (t) => { redStamp('FIRST', at('line first') + 0.2, t, W * 0.32, H * 0.55, '#f2c14e'); redStamp('LOST', at('had lost') + 0.15, t, W * 0.62, H * 0.76, '#ff3a2a'); } }));
+  S(fs - 0.25, PH, ph('protos_ny', { fx0: 0.55, fy0: 0.6, fy1: 0.5, s0: 1.3, s1: 1.2, dark: 0.3, plain: 1, fx: (t) => { redStamp('FIRST', at('line first') + 0.2, t, W * 0.32, H * 0.55, '#f2c14e'); redStamp('LOST', at('had lost') + 0.15, t, W * 0.62, H * 0.76, '#ff3a2a'); } }));
   const st = at('this is the story');
   S(st - 0.3, PH, ph('course_1908', { fy0: 0.35, fy1: 0.6, s1: 1.12, fx: (t) => { foot(t, st + 0.9); bigNum('6 CARS', 'TIMES SQUARE  ·  12 FEBRUARY 1908', st + 0.9, t, { subColor: '#ffd9b0',  size: 150, y: H - 230, subSize: 34 }); } }));
   const me = at('and of the factory');
-  S(me - 0.25, PH, ph('paris_crew', { s1: 1.13, fy0: 0.45, fx: (t) => { note('A FACTORY MECHANIC', at('factory mechanic'), t, 80, H - 180, { size: 60 }); note('WHO WAS NEVER SUPPOSED TO BE DRIVING', at('never supposed') - 0.1, t, 80, H - 105, { size: 44, color: '#ffb27a' }); } }));
+  S(me - 0.25, PH, ph('paris_crew', { s1: 1.13, fy0: 0.45, fx: (t) => { note('A FACTORY MECHANIC', at('factory mechanic'), t, 80, H - 180, { size: 60 }); note('WHO WAS NEVER SUPPOSED TO BE DRIVING', at('who was') - 0.1, t, 80, H - 105, { size: 44, color: '#ffb27a' }); } }));
   S(at('driving') + 1.0, titleCard, { xf: false });
   SH.forEach((s, i) => s[3] = i + 1 < SH.length ? SH[i + 1][0] : END);
 }

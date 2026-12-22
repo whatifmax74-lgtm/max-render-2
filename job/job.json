@@ -4,7 +4,7 @@
  "h": 1080,
  "fps": 30,
  "crf": 18,
- "note": "doc04 cold open sample",
+ "note": "doc04 cold open v2: short gaps, sync fixes",
  "chunks": [
   [
    "doc04/index.html",
@@ -34,7 +34,7 @@
   [
    "doc04/index.html",
    60.0,
-   71.64
+   64.02
   ]
  ]
 }

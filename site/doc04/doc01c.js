@@ -199,7 +199,7 @@ function mapHUD(v, a) {
 // ---------- overrides: shot types use the looks ----------
 function PH(t, a, b, o) {
   const k = prog(t, a, b);
-  if (!lookActive(IMG[o.img], o.img)) {
+  if (o.plain || !lookActive(IMG[o.img], o.img)) {   // plain: the photo itself stays on screen for the whole shot
     const sh = o.shake ? (t > o.shake && t < o.shake + 0.9 ? (1 - prog(t, o.shake, o.shake + 0.9)) * 14 : 0) : 0;
     ctx.save(); ctx.translate(Math.sin(t * 90) * sh, Math.cos(t * 77) * sh);
     photo(IMG[o.img], lerp(o.s0 || 1.04, o.s1 || 1.16, k), lerp(o.fx0 == null ? 0.5 : o.fx0, o.fx1 == null ? (o.fx0 == null ? 0.5 : o.fx0) : o.fx1, k), lerp(o.fy0 == null ? 0.5 : o.fy0, o.fy1 == null ? (o.fy0 == null ? 0.5 : o.fy0) : o.fy1, k), o.filter);
