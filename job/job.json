@@ -1,0 +1,40 @@
+{
+ "page": "doc04/index.html",
+ "w": 1920,
+ "h": 1080,
+ "fps": 30,
+ "crf": 18,
+ "note": "doc04 cold open sample",
+ "chunks": [
+  [
+   "doc04/index.html",
+   0,
+   12.0
+  ],
+  [
+   "doc04/index.html",
+   12.0,
+   24.0
+  ],
+  [
+   "doc04/index.html",
+   24.0,
+   36.0
+  ],
+  [
+   "doc04/index.html",
+   36.0,
+   48.0
+  ],
+  [
+   "doc04/index.html",
+   48.0,
+   60.0
+  ],
+  [
+   "doc04/index.html",
+   60.0,
+   71.64
+  ]
+ ]
+}
