@@ -326,7 +326,7 @@ const SH = [];
 const S = (a, fn, o = {}) => SH.push([a, fn, o]);
 const P0 = [];
 function build() {
-  window.NOPUNCH = [titleCard, endCard, arrestCard];
+  window.NOPUNCH = [titleCard, endCard, arrestCard, book, tele, still1];
   // ===== P0 cold open
   S(0, MP, { v0: vFr, v1: vPar, z0: 0.4, z1: 6.6, bright: 0.95, items: [{ k: 'glow', lon: 2.35, lat: 48.857, r: 70, at: 1.0, txt: 'PARIS', pulse: 1, ty: 96 }],
     fx: (t) => { note('30 JULY 1908', at('the 30th') - 0.1, t, 80, H - 150, { size: 64 }); note('EVENING', at('evening') - 0.1, t, 80, H - 86, { size: 44, color: '#ffb27a' }); black(1 - prog(t, 0, 1.0)); } });
@@ -363,6 +363,9 @@ function build() {
   const me = at('and of the factory');
   S(me - 0.25, PH, ph('paris_crew', { s1: 1.13, fy0: 0.45, fx: (t) => { note('A FACTORY MECHANIC', at('factory mechanic'), t, 80, H - 180, { size: 60 }); note('WHO WAS NEVER SUPPOSED TO BE DRIVING', at('who was') - 0.1, t, 80, H - 105, { size: 44, color: '#ffb27a' }); } }));
   S(at('driving') + 1.0, titleCard, { xf: false });
+  buildMain();
+  // a cut waits until the text on screen has been readable for a moment
+  (window.NOTES || []).forEach(([t0, L]) => { const i = SH.findIndex(s => Math.abs(s[0] - t0) < 0.01); if (i < 0 || i + 1 >= SH.length) return; for (const [x, t] of L) { if (t > 5000 || t < 60) continue; const need = 1.0 + 0.04 * String(x).length, end = SH[i + 1][0]; if (end - t < need && end - t > -0.5) SH[i + 1][0] = Math.min(t + need, end + 1.0, i + 2 < SH.length ? SH[i + 2][0] - 1.0 : 1e9); } });
   SH.forEach((s, i) => s[3] = i + 1 < SH.length ? SH[i + 1][0] : END);
 }
 // ---------- render ----------
@@ -370,8 +373,9 @@ const OFF = document.createElement('canvas'); OFF.width = W; OFF.height = H; con
 function drawShot(i, t) { const [a, fn, o, b] = SH[i]; ctx.save(); fn(t, a, b, o); ctx.restore(); }
 window.render = function (t) { ctx = ctx0; ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, H); return 'base'; };   // replaced by doc01c.js
 (async () => {
+  if (document.readyState === 'loading') await new Promise(r => addEventListener('DOMContentLoaded', r));   // scenes.js loads after this file
   makeGrain();
-  const files = ['thomas_paris.jpg', 'paris_car.jpg', 'paris_crew.jpg', 'paris_crowd.jpg', 'protos_ny.jpg', 'course_1908.jpg', 'snow_stuck.jpg', 'crowd_start.jpg', 'start_grid.jpg', 'tb_bridge.jpg', 'tb_tsuruga.jpg', 'tb_ford.jpg', 'tb_water.jpg', 'tb_train.jpg', 'tb_garage.jpg'];
+  const files = ['thomas_paris.jpg', 'paris_car.jpg', 'paris_crew.jpg', 'paris_crowd.jpg', 'protos_ny.jpg', 'course_1908.jpg', 'snow_stuck.jpg', 'crowd_start.jpg', 'start_grid.jpg', 'tb_bridge.jpg', 'tb_tsuruga.jpg', 'tb_ford.jpg', 'tb_water.jpg', 'tb_train.jpg', 'tb_garage.jpg', ...window.FILES];
   await Promise.all(files.map(load));
   await Promise.all(Object.keys(window.SAT).map(n => new Promise(r => { const i = new Image(); i.onload = () => { IMG['sat_' + n] = i; r(); }; i.onerror = () => { console.error('sat ' + n); r(); }; i.src = 'img/' + window.SAT[n].img; })));
   await document.fonts.load('600 40px Oswald'); await document.fonts.load('300 40px Oswald'); await document.fonts.load('500 40px Oswald'); await document.fonts.load('400 40px "Courier Prime"'); await document.fonts.load('400 20px Inter');
