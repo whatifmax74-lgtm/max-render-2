@@ -1,13 +1,20 @@
 {
- "page": "doodlep.html",
+ "page": "ep36v5.html",
  "chunks": [
   [
    "p0",
    0.0,
-   111.6
+   30.0
   ]
  ],
  "crf": 20,
- "maps": [],
- "stamp": "20261221-122928"
+ "maps": [
+  "bm15_atl.jpg",
+  "bm15_az.jpg",
+  "bm15_eur.jpg",
+  "bm15_sw.jpg",
+  "bm15_tun.jpg",
+  "bm15_usa.jpg"
+ ],
+ "stamp": "20261223-114037"
 }

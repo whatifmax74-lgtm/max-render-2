@@ -1,0 +1,81 @@
+<!doctype html><html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}svg{display:block}</style></head><body>
+<svg id="svg" width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script src="lib.js"></script><script src="helpers.js"></script><script src="ww1.js"></script><script src="scenes.js"></script><script src="map1914.js"></script><script src="cue_p0.js"></script>
+<script>
+const VIG = `<defs><radialGradient id="vig" cx="0.5" cy="0.5" r="0.75"><stop offset="0.45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#05030a" stop-opacity="0.9"/></radialGradient><filter id="b3"><feGaussianBlur stdDeviation="3"/></filter><filter id="b6"><feGaussianBlur stdDeviation="6"/></filter><filter id="gl"><feGaussianBlur stdDeviation="5"/></filter></defs>`;
+const cam = (cx, cy, z, sc) => { if (z >= 1) { cx = clamp(cx, 960 / z, 1920 - 960 / z); cy = clamp(cy, 540 / z, 1080 - 540 / z); } return `<g transform="translate(960,540) scale(${z}) translate(${-cx},${-cy})">${sc}</g>`; };
+const post = (g, v) => (g || []).map(x => grade(x[0], x[1], x[2])).join('') + `<rect width="1920" height="1080" fill="url(#vig)" opacity="${v}"/>` + paper(.22) + grainF(.16);
+function nameA(a, b, al) { if (al <= 0) return ''; return `<g opacity="${al}" transform="translate(70,860)"><rect width="${Math.max(a.length, b.length) * 22 + 60}" height="120" rx="6" fill="#0d0b09" opacity=".75"/><rect width="6" height="120" fill="#e3a55a"/><text x="28" y="52" font-family="Poppins" font-weight="700" font-size="40" fill="#f2e6c8">${a}</text><text x="28" y="94" font-family="Poppins" font-weight="600" font-size="26" letter-spacing="2" fill="#d8b884">${b}</text></g>`; }
+const capTop = (txt, a) => caption(txt, a).replace(/y="900"/, 'y="60"').replace(/y="947"/, 'y="107"');
+// ---- Sarajevo street scene (car x, wheel rot, pose options)
+function street(t, o) { o = o || {};
+  const cx = o.carX === undefined ? 860 : o.carX, rot = o.rot || 0;
+  return sky('#d9c7a0', '#f2e4c4') + sunRays(1500, -100, '#fff0c0', .9) +
+   `<g filter="url(#b3)">` + facade(-40, 520, 640, 820, '#d8b98a', 1) + facade(480, 460, 560, 820, '#c9a77c', 2) + facade(940, 520, 700, 820, '#e0c79c', 3) + facade(1460, 520, 600, 820, '#cfae84', 4) + `</g>` +
+   `<g stroke="${INK}" stroke-width="4"><rect x="1480" y="690" width="460" height="130" fill="#6a3e26"/><text x="1710" y="740" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="34" fill="#f0dca8" stroke="none">M. SCHILLER · DELIKATESSEN</text>${[...Array(8)].map((_, i) => `<path d="M${1480 + i * 58} 760 L${1538 + i * 58} 760 L${1532 + i * 58} 812 L${1486 + i * 58} 812Z" fill="${i % 2 ? '#e8dcc0' : '#9a2a22'}"/>`).join('')}</g>` +
+   flagAH(560, 440, .9, t) + flagAH(1090, 400, .9, t + 1) + flagAH(300, 470, .8, t + 2) +
+   cobbles(820, '#b89c74') + `<path d="M0 930 Q960 900 1920 930 M0 960 Q960 930 1920 960" stroke="#7a6a56" stroke-width="5" fill="none" opacity=".6"/>` +
+   `<path d="M0 300 Q960 340 1920 290 M0 330 Q960 370 1920 320" stroke="#2a2420" stroke-width="2" fill="none"/>` + treeB(1420, 840, .9) + lampPost(260, 860, .9) + lampPost(1300, 860, .9) +
+   (o.birds ? birds(o.birds, 700, 380, 14) + birds(o.birds + .3, 1200, 330, 10) : '') +
+   crowdBack(-20, 1920, 860, .9, 5, '#6a5a4a') + crowdBack(30, 1920, 880, 1.05, 9, '#54443a') +
+   [[60, .42, 'civ', { expr: 'shock' }], [170, .4, 'woman', { expr: 'worried' }], [1560, .42, 'civ', { expr: o.civEx || 'neutral', hat: 'boater' }], [1680, .4, 'woman', { expr: o.civEx || 'shock' }], [1800, .43, 'civ', { expr: 'shock', flip: true }]].map(([x, s, w, oo]) => P(w, x, 905, s, Object.assign({ blink: t + x }, oo))).join('') +
+   (o.smoke ? smoke(t, cx - 640, 960, 120, 160, 3, '#8a8478') : '') +
+   tourer(cx, 1030, 1.18, rot) + P('sophie', cx - 390, 955, .66, { expr: o.sEx || 'neutral', blink: t + .7 }) + P('archduke', cx - 240, 958, .7, { expr: o.aEx || 'neutral', headTilt: o.aTilt || -4, blink: t }) + P('driver', cx + 100, 950, .62, { expr: o.dEx || 'neutral', headTilt: o.dTilt || 4, blink: t + 1.3 }) + carFront(cx, 1030, 1.18) +
+   dustMotes(t, 40);
+}
+function princip(t, o) { o = o || {};
+  const gun = o.gun ? `<g transform="translate(1118,606) rotate(${-6 + o.recoil * -10})" stroke="${INK}" stroke-width="4"><rect x="-10" y="-14" width="96" height="26" rx="4" fill="#2a2a2e"/><path d="M-6 8 L-26 70 L4 72 L18 12Z" fill="#3a2a1e"/><rect x="0" y="-20" width="70" height="8" fill="#4a4a50"/></g>` : '';
+  return sky('#cdb894', '#e8d6b2') +
+   `<g filter="url(#b6)">` + facade(-100, 900, 1000, 1000, '#c8a67a', 11) + `<rect x="900" y="380" width="1100" height="640" fill="#6a3e26" stroke="${INK}" stroke-width="5"/><rect x="980" y="460" width="820" height="420" fill="#3e4a52" stroke="${INK}" stroke-width="5"/><text x="1390" y="440" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="48" fill="#f0dca8">DELIKATESSEN</text>${[...Array(10)].map((_, i) => `<path d="M${900 + i * 110} 300 L${1010 + i * 110} 300 L${1000 + i * 110} 380 L${910 + i * 110} 380Z" fill="${i % 2 ? '#e8dcc0' : '#9a2a22'}" stroke="${INK}" stroke-width="4"/>`).join('')}</g>` +
+   sunRays(300, -100, '#fff0c0', .7) +
+   P('princip', 760, 1200, 1.75, { expr: o.ex || 'determined', pose: o.gun ? 'point' : 'idle', headTilt: -3, rim: 'right', blink: t }) + gun +
+   `<g opacity=".9" filter="url(#b6)">${tourer(1900, 1400, 1.8)}</g>` + dustMotes(t, 50);
+}
+const BELL = [['Austro-Hungarian Empire', 0.2], ['Serbia', 0.55], ['Russian Empire', 0.9], ['German Empire', 1.25], ['France', 1.6], ['Belgium', 1.9], ['United Kingdom of Great Britain and Ireland', 2.2]];
+function europe(lt, o) { o = o || {};
+  let s = `<rect width="1920" height="1080" fill="#9fbccb"/>` + [...Array(14)].map((_, i) => `<path d="M0 ${i * 80 + 30} Q480 ${i * 80 + 10} 960 ${i * 80 + 30} T1920 ${i * 80 + 30}" stroke="#b4ccd8" stroke-width="2" fill="none"/>`).join('');
+  s += Object.entries(MAP14).map(([n, d]) => `<path d="${d}" fill="#e8dbbc" stroke="#7a6a52" stroke-width="2"/>`).join('');
+  s += BELL.map(([n, t0]) => { const k = o.all ? 1 : prog(lt, t0, t0 + .12); if (!k || !MAP14[n]) return '';
+    const g = o.all ? 0 : clamp(1 - (lt - t0) / .7); return `<path d="${MAP14[n]}" fill="#b8352c" opacity="${.88 * k}" stroke="#5a1410" stroke-width="3"/>` + (g > 0 ? `<path d="${MAP14[n]}" fill="none" stroke="#ffd86a" stroke-width="10" opacity="${g}" filter="url(#gl)"/>` : ''); }).join('');
+  s += Object.entries(CITY).map(([n, [x, y]]) => `<circle cx="${x}" cy="${y}" r="7" fill="#1e140d"/><text x="${x + 12}" y="${y - 10}" font-family="Poppins" font-weight="700" font-size="22" fill="#1e140d" stroke="#f2e6c8" stroke-width="4" paint-order="stroke">${n}</text>`).join('');
+  const pr = (lt * 1.2) % 1; s += `<circle cx="${SARA[0]}" cy="${SARA[1]}" r="${10 + pr * 40}" fill="none" stroke="#ffd86a" stroke-width="4" opacity="${1 - pr}"/><circle cx="${SARA[0]}" cy="${SARA[1]}" r="10" fill="#ffd86a" stroke="${INK}" stroke-width="3"/><text x="${SARA[0] + 16}" y="${SARA[1] + 32}" font-family="Poppins" font-weight="700" font-size="24" fill="#5a1410" stroke="#f2e6c8" stroke-width="4" paint-order="stroke">SARAJEVO</text>`;
+  return s; }
+const E = k => ease(clamp(k));
+const SH = [
+ [0, t => cam(960, 540, lerp(1, 1.06, t / 6.4), street(t, { carX: lerp(-150, 860, E(prog(t, 0, 2.6))), rot: lerp(0, 560, E(prog(t, .1, 3.0))) })) , WARM, .7,
+   t => tag('SARAJEVO · JUNE 28, 1914', prog(t, .2, .6)) + capTop('THE CAR THAT STARTED WORLD WAR ONE', prog(t, C(1), C(1) + .3))],
+ [C(2), (t, lt) => cam(560, 790, lerp(2.3, 2.45, lt / 4), street(t, { aEx: 'neutral', sEx: 'smile' })), WARM, .8,
+   (t, lt) => nameA('ARCHDUKE FRANZ FERDINAND', 'HEIR TO AUSTRIA-HUNGARY', prog(lt, .3, .7))],
+ [C(3), (t, lt) => { const b = lt; let bomb = '';
+     const x = b < 1.0 ? lerp(1560, 380, b / 1.0) : lerp(380, 150, (b - 1) / .9), y = b < 1.0 ? 700 - Math.sin(b / 1.0 * Math.PI) * 260 + b * 120 : 820 - Math.sin((b - 1) / .9 * Math.PI) * 120 + (b - 1) * 80;
+     const ex = t >= C(4) + .45; if (!ex) bomb = `<g transform="translate(${x},${y}) rotate(${b * 400})"><circle r="22" fill="#1e1e1e" stroke="${INK}" stroke-width="4"/><path d="M0 -22 L6 -36" stroke="#6a4a2a" stroke-width="4"/><circle cx="6" cy="-38" r="${5 + Math.sin(t * 40) * 2}" fill="#ffb43a"/></g>`;
+     const k = prog(t, C(4) + .45, C(4) + 1.2), bl = ex && k < 1 ? `<path d="M80 900 ${[...Array(14)].map((_, i) => { const a = i / 14 * Math.PI * 2, r = (i % 2 ? 90 : 190) * (.5 + k); return `L${80 + Math.cos(a) * r} ${900 + Math.sin(a) * r * .8}`; }).join(' ')}Z" fill="#fff4c8" opacity="${1 - k}" stroke="#ffb43a" stroke-width="6"/>` + rubble(80, 900, 300 * (.4 + k), 80, 7, '#5a4a3a') : '';
+     return cam(860, 760, 1.25, street(t, { aEx: b > 1 ? 'shock' : 'neutral', sEx: b > 1 ? 'shock' : 'neutral', civEx: 'shock' }) + bomb + bl); }, FLASHB, .8,
+   (t, lt) => capTop('ONE HOUR EARLIER', prog(lt, .1, .4)), (t, lt) => (t > C(4) + .45 && t < C(4) + .9) ? 18 : 0],
+ [C(5), (t, lt) => cam(620, 690, 3.6, street(t, { aEx: 'worried', aTilt: -4 + Math.sin(lt * 9) * 2.5, sEx: 'worried' })), WARM, .85,
+   (t, lt) => capTop('A LITTLE TENSE', prog(lt, .2, .5))],
+ [C(6), (t, lt) => cam(960, 700, 3.4, street(t, { dEx: 'shock', dTilt: 12, aEx: 'worried' })), WARM, .85,
+   (t, lt) => capTop('WRONG STREET', prog(lt, .1, .4))],
+ [C(7), (t, lt) => { const k = E(prog(lt, .1, 1.0)); return cam(860, 780, 1.4, street(t, { carX: 860 - 130 * k, rot: -200 * k, dEx: 'shock', dTilt: 14, aEx: 'worried', sEx: 'worried' })); }, WARM, .75,
+   (t, lt) => capTop('REVERSE...', prog(lt, .1, .4)), (t, lt) => lt > 1.0 && lt < 1.25 ? 10 : 0],
+ [C(8), (t, lt) => cam(800, 780, lerp(1.4, 1.5, lt / 1.5), street(t, { carX: 730, rot: -200, dEx: 'shock', aEx: 'shock', sEx: 'worried', smoke: 1 })), WARM, .75,
+   (t, lt) => capTop('STALLED', prog(lt, .05, .3))],
+ [C(9), (t, lt) => cam(960, 540, lerp(1.0, 1.1, lt / 3.6), princip(t, {})), WARM, .8,
+   (t, lt) => nameA('GAVRILO PRINCIP', '19 YEARS OLD · FIVE FEET AWAY', prog(lt, .2, .6))],
+ [C(11), (t, lt) => cam(1000, 560, lerp(1.12, 1.3, lt / 1.2), princip(t, { gun: 1, recoil: 0 })), [['#ff9a50', .15, 'soft-light']], .9, () => ''],
+ [C(12), (t, lt) => { const f1 = prog(lt, 0, .12), f2 = prog(lt, .42, .54); return cam(960, 600, 1.15, street(t, { carX: 730, rot: -200, aEx: 'shock', sEx: 'shock', dEx: 'shock', birds: lt + 2, civEx: 'shock' })) +
+     ((f1 > 0 && f1 < 1) || (f2 > 0 && f2 < 1) ? `<rect width="1920" height="1080" fill="#fffaf0" opacity=".85"/>` : ''); }, WARM, .8, () => '', (t, lt) => (lt < .2 || (lt > .42 && lt < .6)) ? 22 : 0],
+ [C(13), (t, lt) => cam(960, 500, lerp(1.15, 1.22, lt / 2.6), europe(lt)), null, .55,
+   (t, lt) => tag('JULY – AUGUST 1914', prog(lt, .1, .4)) + capTop('EUROPE GOES TO WAR', prog(lt, .3, .6))],
+ [C(14), (t, lt) => cam(960, 500, lerp(1.22, 1.1, lt / 3.4), europe(lt, { all: 1 })) + `<rect width="1920" height="1080" fill="#0d0b09" opacity="${.55 * prog(lt, 0, .5)}"/>`, null, .6,
+   (t, lt) => { const a = prog(lt, .3, .8), n = Math.round(20000000 * E(prog(lt, .3, 1.6))); return `<g opacity="${a}"><text x="960" y="560" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="170" fill="#e8c06a">${n.toLocaleString('en-US')}</text><text x="960" y="640" text-anchor="middle" font-family="Poppins" font-weight="700" font-size="36" letter-spacing="6" fill="#f2e6c8">DEAD BY 1918</text></g>`; }],
+ [C(15), (t, lt) => cam(lerp(1000, 960, E(lt / 5)), lerp(800, 540, E(lt / 5)), lerp(2.0, 1.0, E(lt / 5)), street(t, { carX: 730, rot: -200, aEx: 'sad', sEx: 'sad', dEx: 'sad', civEx: 'sad' })), [['#3a4a6a', .35, 'multiply'], ['#c8b48a', .25, 'color']], .9,
+   (t, lt) => capTop('ONE WRONG TURN. 20 MILLION DEAD. HOW?', prog(lt, .4, .8))],
+  [35.4, (t, lt) => cam(960, 540, lerp(1.0, 1.05, lt / 3), street(t, { carX: 730, rot: -200, aEx: 'sad', sEx: 'sad', dEx: 'sad', civEx: 'sad' })), [['#3a4a6a', .35, 'multiply'], ['#c8b48a', .25, 'color']], .9,
+   (t, lt) => titleCard(lt, 'WORLD WAR 1', 'EXPLAINED')],
+];
+window.render = t => { let i = SH.length - 1; while (i > 0 && t < SH[i][0]) i--; const s = SH[i], lt = t - s[0];
+  const sh = s[5] ? s[5](t, lt) : 0, dx = sh ? (hash(Math.floor(t * 30)) - .5) * sh : 0, dy = sh ? (hash(Math.floor(t * 30) + 5) - .5) * sh : 0;
+  const fo = 0;
+  document.getElementById('svg').innerHTML = VIG + `<g transform="translate(${dx},${dy})">${s[1](t, lt)}</g>` + post(s[2], s[3]) + (s[4] && !window.NOTOP ? s[4](t, lt) : '') + `<rect width="1920" height="1080" fill="#000" opacity="${fo}"/>`; };
+</script></body></html>
