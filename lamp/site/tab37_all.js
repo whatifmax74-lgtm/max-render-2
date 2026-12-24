@@ -91,7 +91,7 @@ p2: [
  ["C", 11, 0.0, [["appendix", "scalpel", 960, 480, 1.6]], "appendix"],
  ["I", 12, 0.0, "m_019.jpg", 0.5, 0.4, "NAVY PHARMACIST'S MATE AT WORK · 1940s"],
  ["C", 13, 0.0, [["death", "skull", 960, 480, 1.6]], "death"],
- ["M", 14, 0.0, {"r": "aus", "lab": [["GRAYBACK WAS UP HERE", 156.0, -6.2, 0.2, 36.0, "#ffd040"]], "pins": [["BRISBANE", 153.0, -27.5, 0.6, -20.0, -30.0, 44.0]]}],
+ ["M", 14, 0.0, {"r": "aus", "lab": [["GRAYBACK WAS UP HERE", 156.0, -8.2, 0.2, 36.0, "#ffd040"]], "pins": [["BRISBANE", 153.0, -27.5, 0.6, -20.0, -30.0, 44.0]]}],
  ["C", 15, 0.0, [["never", "X", 800, 480, 1.3], ["operated", "scalpel", 1210, 480, 1.3]]],
  ["I", 16, 0.0, "m_025.jpg", 0.5, 0.4, "OLD SURGICAL INSTRUMENTS"],
  ["C", 16, 2.0, [["british", "flaguk", 800, 480, 1.3], ["manual", "book", 1210, 480, 1.3]]],
