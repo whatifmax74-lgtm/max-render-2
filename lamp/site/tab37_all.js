@@ -240,7 +240,7 @@ p4: [
  ["C", 25, 0.0, [["dive", "down4", 800, 480, 1.3], ["back", "X", 1210, 480, 1.3]]],
  ["I", 26, 0.0, "s_037.jpg", 0.5, 0.5, "LOADING A TORPEDO"],
  ["C", 26, 2.4, [["path", "ship", 800, 480, 1.3], ["chasing", "torpedo", 1210, 480, 1.3]]],
- ["Y", 27, 0.0, "w_014.jpg", "NUMAKAZE", "JAPANESE DESTROYER"],
+ ["Y", 27, 0.0, "w_018.jpg", "NUMAKAZE", "JAPANESE DESTROYER"],
  ["C", 28, 0.0, [["lost", "cross", 960, 480, 1.6]]],
  ["C", 29, 0.0, [["stopping", "clock", 960, 480, 1.6]]],
  ["I", 30, 0.0, "j_058.jpg", 0.5, 0.4, ""],
