@@ -328,7 +328,7 @@ const SH = [];
 const S = (a, fn, o = {}) => SH.push([a, fn, o]);
 const P0 = [];
 function build() {
-  window.NOPUNCH = [titleCard, endCard, signCard, ticketCard, lives, diploma];
+  window.NOPUNCH = [titleCard, endCard, signCard, ticketCard, lives, diploma, words];
   const N = (s, q, y, size = 64, color) => t => note(s, q, t, 80, y, { size, color }), all = (...f) => t => f.forEach(g => g(t));
   S(0, MP, { v0: { lon: -74.0, lat: 40.62, span: 1.5 }, v1: { lon: -73.978, lat: 40.578, span: 0.12 }, z0: 0.3, z1: 4.6, bright: 0.95, items: [{ k: 'glow', lon: CI[0], lat: CI[1], r: 70, at: 0.9, txt: 'CONEY ISLAND', pulse: 1, ty: 96 }], fx: t => { note('CONEY ISLAND, NEW YORK', 1.0, t, 80, H - 150, { size: 60 }); black(1 - prog(t, 0, 0.9)); } });
   const sn = at('a summer night');
@@ -349,6 +349,7 @@ function build() {
   const pr = at('there is just'); S(pr - 0.25, doctorScene, { z0: 1.25, z1: 1.36, ask: at('one problem') - 0.1 });
   const nx = at('no one has'); S(nx - 0.3, diploma, { q: at('found proof') - 0.4, st: at('a doctor', nx) - 0.05 });
   S(at('a doctor', nx) + 1.7, titleCard, { xf: false });
+  buildMain();
   SH.forEach((s, i) => s[3] = i + 1 < SH.length ? SH[i + 1][0] : END);
 }
 // ---------- render ----------
