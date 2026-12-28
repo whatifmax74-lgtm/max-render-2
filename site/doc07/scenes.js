@@ -734,7 +734,7 @@ function buildMain() {
   P('t1874c', 'he walked among', { fy0: 0.4, cap: 'PORT ROSS, NINE YEARS LATER, 1874' });
   P('e_dead', 'in one of the', { fx0: 0.05, fy0: 0, s0: 1.75, s1: 1.68, plain: 1, n: [['THERE WAS A MAN', 'was a man', 64]] });
   D('d_144', 'he had been dead', { v0: [0.5, 0.44, 1.0], v1: [0.4, 0.45, 0.8], hl: [[0.013, 0.431, 0.476, 0.45, 'he had been dead']] });
-  C(relics, 'he was lying', { L: [['rag', 'A FOOT IN RAGS', A('one foot was')], ['bottle', 'TWO BOTTLES OF WATER', A('two bottles of')], ['shell', 'EMPTY SHELLS', A('pile of empty')]] });
+  C(relics, 'he was lying', { I: [['ON A BED OF GRASS', A('he was lying') + 0.3], ['HIS FEET CROSSED', A('his feet crossed')]], L: [['rag', 'A FOOT IN RAGS', A('one foot was')], ['bottle', 'TWO BOTTLES OF WATER', A('two bottles of')], ['shell', 'EMPTY SHELLS', A('pile of empty')]] });
   C(slate, 'and there was a piece', { at: 9e9, n: [['A PIECE OF SLATE', 'piece of slate', 58]], ny: 245 });
   D('d_144', 'they tried everything', { v0: [0.5, 0.52, 1.0], v1: [0.4, 0.57, 0.72], hl: [[0.013, 0.498, 0.08, 0.514, 'they tried everything'], [0.01, 0.587, 0.394, 0.606, 'only read one']] });
   C(slate, 'they could only', { at: at('james', A('they could only')) });
