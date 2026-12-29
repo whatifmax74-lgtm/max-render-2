@@ -2,9 +2,10 @@
 import bpy,bmesh,math,random,os
 import numpy as np
 from mathutils import Vector as V,Matrix as M,noise as mn
+BI={}
 HERE=os.path.dirname(os.path.abspath(__file__));C=bpy.context;D=bpy.data
 def reset():
-    bpy.ops.wm.read_factory_settings(use_empty=True);global MATS,FG;MATS={};FG=None
+    bpy.ops.wm.read_factory_settings(use_empty=True);global MATS,FG;MATS={};FG=None;BI.clear()
 def link(o):C.scene.collection.objects.link(o);return o
 def obj(n,me,mat=None,loc=(0,0,0),rot=(0,0,0),par=None,smooth=False):
     o=link(D.objects.new(n,me));o.location=loc;o.rotation_euler=rot

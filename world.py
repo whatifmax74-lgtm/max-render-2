@@ -1,7 +1,7 @@
 from lib import *
 # ---------- Panther (real sizes in metres). local y = forward, origin on the ground in the middle
 def panther(par=None,open_hatch=True,detail=True):
-    e=par or empty('panther');a=mat('armor',.115,.62,.45,1.6,.35,38);dk=mat('dark',.03,.6,.4,6,.2,40);tr=mat('track',.06,.5,.5,8,.35,30,metal=.5);ru=mat('rubber',.03,.8,.3,8,.2,50);st=mat('steel',.09,.38,.3,20,.05,90,metal=.6);wd=mat('wood',.13,.5,.3,14,.12,60)
+    e=par or empty('panther');a=mat('armor',.125,.58,.5,1.6,.14,38);dk=mat('dark',.03,.6,.4,6,.2,40);tr=mat('track',.06,.5,.5,8,.35,30,metal=.5);ru=mat('rubber',.03,.8,.3,8,.2,50);st=mat('steel',.09,.38,.3,20,.05,90,metal=.6);wd=mat('wood',.13,.5,.3,14,.12,60)
     plate('hull',[(-3.15,.55),(2.55,.55),(3.28,1.02),(1.62,1.95),(-3.35,1.95),(-3.05,.75)],1.86,a,e,bev=.02)   # lower tub + glacis
     # upper hull with sloped sides
     ys=[(-3.35,1.95,1.14),(3.27,1.03,1.14)]
@@ -140,15 +140,15 @@ def join(e,name='j'):   # one mesh out of an empty's children
     return obj(name,me)
 def inst(o,loc,rot=(0,0,0),s=1):q=link(D.objects.new(o.name,o.data));q.location=loc;q.rotation_euler=rot;q.scale=(s,s,s);return q
 # ---------- shell bursts: sprite planes that always face the camera
-BI={}
+
 class Burst:
     def __init__(s,loc,size,t0,seed,flip=False,light=1.,em=.55):
         s.t0,s.seed,s.light=t0,seed,light;w=size/2;me=mesh('bp',[(-w,0,-.03*size),(w,0,-.03*size),(w,0,size*.97),(-w,0,size*.97)],[(0,1,2,3)]);uv=me.uv_layers.new();q=[(0,0),(1,0),(1,1),(0,1)]
         for i in range(4):uv.data[i].uv=(1-q[i][0],q[i][1]) if flip else q[i]
-        m=D.materials.new('bm');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear();o=N.new('ShaderNodeOutputMaterial');s.im=N.new('ShaderNodeTexImage');s.im.extension='CLIP';e=N.new('ShaderNodeEmission');s.e=e;e.inputs[1].default_value=em;L.new(s.im.outputs[0],e.inputs[0]);g=N.new('ShaderNodeGroup');g.node_tree=mist();L.new(e.outputs[0],g.inputs[0]);t=N.new('ShaderNodeBsdfTransparent');mx=N.new('ShaderNodeMixShader');L.new(s.im.outputs[1],mx.inputs[0]);L.new(t.outputs[0],mx.inputs[1]);L.new(g.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],o.inputs[0]);me.materials.append(m)
+        m=D.materials.new('bm');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear();o=N.new('ShaderNodeOutputMaterial');s.im=N.new('ShaderNodeTexImage');s.im.extension='CLIP';e=N.new('ShaderNodeEmission');s.e=e;L.new(s.im.outputs[0],e.inputs[0]);hs=N.new('ShaderNodeSeparateColor');hs.mode='HSV';L.new(s.im.outputs[0],hs.inputs[0]);ml=N.new('ShaderNodeMath');ml.operation='MULTIPLY_ADD';L.new(hs.outputs[1],ml.inputs[0]);ml.inputs[1].default_value=3.2;ml.inputs[2].default_value=em;L.new(ml.outputs[0],e.inputs[1]);g=N.new('ShaderNodeGroup');g.node_tree=mist();L.new(e.outputs[0],g.inputs[0]);t=N.new('ShaderNodeBsdfTransparent');mx=N.new('ShaderNodeMixShader');L.new(s.im.outputs[1],mx.inputs[0]);L.new(t.outputs[0],mx.inputs[1]);L.new(g.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],o.inputs[0]);me.materials.append(m)
         s.o=obj('burst',me,None,loc);s.o.visible_shadow=True;s.o.visible_diffuse=False;l=D.lights.new('bl','POINT');l.color=(1,.42,.10);l.shadow_soft_size=size*.12;s.l=link(D.objects.new('bl',l));s.l.location=V(loc)+V((0,0,size*.16));s.size=size
     def at(s,t,cam):
-        f=int((t-s.t0)*24);on=0<=f<48;s.o.hide_render=not on;p=math.exp(-(t-s.t0)*8) if t>=s.t0 else 0;s.l.data.energy=s.light*s.size**2*260*p;s.l.hide_render=p<.02
+        f=int((t-s.t0)*24);on=0<=f<48;s.o.hide_render=not on;p=math.exp(-(t-s.t0)*8) if t>=s.t0 else 0;s.l.data.energy=s.light*s.size**2*260*p;s.l.hide_render=p<.02 or s.light==0
         if on:
             k=(s.seed,f)
             if k not in BI:BI[k]=D.images.load(f'{HERE}/boom/{s.seed}_{f:02d}.png')

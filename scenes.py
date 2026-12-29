@@ -36,19 +36,20 @@ def hill(shot):
     for i in range(3):scatter(tuft(i,.26,30,.0055,.12,gr,.8),P[i::3])
     for i in range(46):
         x=r.uniform(-20,20);y=r.uniform(-4,22);s=r.choice([.12,.18,.3,.45,.8])
-        if any(math.hypot(x-a,y-b)<q+.3 for a,b,q in PITS) or (abs(x)<1.7 and y<3):continue
+        if any(math.hypot(x-a,y-b)<q+.3 for a,b,q in PITS) or (abs(x)<2.4 and (y<3 or (shot=='C' and y>8))):continue
         rock(i,rk,s,3).location=(x,y,hillz(x,y)+s*.1)
     if far:
+        AV=lambda u,v:abs(v-(330+90*math.sin(u*.004)+u*.22))<26
         def vz(x,y):return -92+7*fbm(x,y,4,.0016)+ (max(0,y-2600)*.055)
         ground(vz,-2600,2600,60,5200,70,mat('valley',.17,.95,.55,.012,0),'valley');B=[];q=rng(8)
         for k in range(150):   # hedgerows of the bocage
             x,y=q.uniform(-900,900),q.uniform(150,2300);a=q.choice([.2,1.77])+q.uniform(-.12,.12);n=q.randint(8,26)
-            for i in range(n):u,v=x+math.cos(a)*i*9,y+math.sin(a)*i*9;B.append((u,v,vz(u,v),q.uniform(6,11)))
+            for i in range(n):u,v=x+math.cos(a)*i*9,y+math.sin(a)*i*9;None if AV(u,v) else B.append((u,v,vz(u,v),q.uniform(6,11)))
         bushes(B,lf,2,1.,420,.13);rd=mat('road',.42,.9,.2,.05,0)
-        for off,w in((0,7),(520,6)):
+        for off,w in((-230,6),(150,7),(620,8)):
             v=[];f=[]
             for i in range(90):
-                x=-900+i*20;y=560+off+90*math.sin(x*.004+off)+x*.22
+                x=-900+i*20;y=560+off+90*math.sin(x*.004+(0 if off<0 else off))+x*.22
                 for s in(-1,1):v.append((x,y+s*w,vz(x,y+s*w)+1.4))
                 if i:f.append((2*i-2,2*i-1,2*i+1,2*i))
             obj('rd',mesh('rd',v,f),rd)
@@ -67,11 +68,11 @@ def hill(shot):
             inst(men[r.choice(['kneel','kneel','stand','radio'])],(x,y,hillz(x,y)-.02),(0,0,r.uniform(-.7,.7)),r.uniform(.96,1.04))
     S={'men':men}
     if shot in('A1','F'):
-        l=sky(.07,.62,(-.16,1,.13),2.2,.75);l.energy=3.4;setmist(dens=.0042,H=26,z0=-6,wisp=.012,lum=.58)
-        q=rng(5);S['b']=[Burst((x,y,hillz(x,y)-.3 if y<100 else -80),s,t,sd,fl,light=.8,em=.5) for x,y,s,t,sd,fl in [(-9,38,17,.02,1,0),(12,46,18,.62,2,1),(-22,60,22,1.25,3,0),(5,33,14,1.9,1,1),(24,52,20,2.5,2,0),(-14,42,18,3.05,3,1)]]
+        l=sky(.05,.58,(-.16,1,.13),2.6,1.15);l.energy=3.8;setmist(dens=.0034,H=26,z0=-6,wisp=.012,lum=.58)
+        q=rng(5);S['b']=[Burst((x,y,hillz(x,y)-.3 if y<100 else -80),s,t,sd,fl,light=.8,em=.16) for x,y,s,t,sd,fl in [(3.6,27,17,-.10,1,0),(-9,31,17,.45,2,1),(13,36,20,1.05,3,0),(-3,28,16,1.65,1,1),(-19,38,22,2.15,2,0),(8,30,17,2.7,3,1),(-10,33,18,3.2,1,0)]]
     if shot=='C':
-        e=empty('obs',(.55,3.0,hillz(.55,3.0)-.03),(0,0,.10));soldier('binoc',e);binoculars(e,(0,.265,1.285))
-        l=sky(.10,.62,(.45,1,.32),1.5,.6);l.energy=3.6;setmist(H=30,z0=-90,wisp=.004,lum=.60);lt=lodtank();S['col']=[inst(lt,(0,0,0),s=2.4) for _ in range(9)]
+        e=empty('obs',(.62,14.2,hillz(.62,14.2)-.03),(0,0,.10));soldier('binoc',e);binoculars(e,(0,.265,1.285))
+        l=sky(.10,.62,(.45,1,.32),1.5,.6);l.energy=3.6;setmist(H=30,z0=-90,wisp=.004,lum=.60);lt=lodtank();S['col']=[inst(lt,(0,0,0),s=3.4) for _ in range(9)]
         S['vz']=vz
     if night:radio_set(S)
     S['cam']=camera();return S
@@ -90,7 +91,7 @@ def radio_set(S):   # field radio by the edge of the hole
     H=empty('hs',(-.20,-.33,.045),(0,0,.5),R);rod('h',(-.08,0,.0),(.08,0,.0),.014,k,H);
     for s in(-1,1):lathe('cp',[(0,.02),(.026,.02),(.031,.0),(.020,-.022),(0,-.024)],k,(s*.095,0,-.004),(math.pi,0,0),H,24)
     e=empty('op',(-.55,.35,hillz(-.4,.35)-.02),(0,0,math.radians(205)));P=dict(hR=(-.05,.44,.42),hL=(-.20,.42,.40),pit=-.42,yaw=-.25,ch=(0,.12,.60),hd=(.0,.27,.89));soldier('radio',e,P=P)
-    l=sky(.035,.20,(-.5,1,.10),1.6,.8);l.energy=.9;setmist(dens=.012,H=20,z0=-3,wisp=.03,lum=.17);f=D.lights.new('fill','AREA');f.energy=5;f.size=1.5;f.color=(1,.985,.95);o=link(D.objects.new('fill',f));o.location=(1.9,-2.3,1.9);o.rotation_euler=(V((x0,y0,.2))-o.location).to_track_quat('-Z','Y').to_euler();S['R']=R
+    l=sky(.035,.20,(-.5,1,.10),1.6,.8);l.energy=1.3;setmist(dens=.012,H=20,z0=-3,wisp=.03,lum=.17);f=D.lights.new('fill','AREA');f.energy=8;f.size=1.5;f.color=(1,.985,.95);o=link(D.objects.new('fill',f));o.location=(1.9,-2.3,1.9);o.rotation_euler=(V((x0,y0,.2))-o.location).to_track_quat('-Z','Y').to_euler();S['R']=R
 # ============================================================ THE ROAD
 def roady(y):return 1.6*math.sin(y*.018)*ss(10,60,y)
 def roadz(x,y):
@@ -110,19 +111,19 @@ def road(shot):
     if shot in('D0','D1'):
         p=panther();S['p']=p;S['cmd']=commander(p['T'])
     lt=lodtank();S['f']=[inst(lt,(0,0,0)) for _ in range(4)]
-    if shot=='D0':l=sky(.08,.50,(-.62,-1,.33),1.8,.7);l.energy=4.2;setmist(dens=.030,H=9,wisp=.05,lum=.52);fl(S,(6,14,5),(0,3,1.6),260)
+    if shot=='D0':l=sky(.08,.50,(-.62,-1,.33),1.8,.7);l.energy=4.2;setmist(dens=.0135,H=9,wisp=.05,lum=.50);fl(S,(6,14,5),(0,3,1.6),420)
     if shot=='D1':
         l=sky(.09,.60,(.22,1,.30),1.8,.7);l.energy=3.8;setmist(dens=.0085,H=14,wisp=.03,lum=.56)
-        S['b']=[Burst((roady(y)+x,y,roadz(x,y)-.1),s,t,sd,f,em=.5) for x,y,s,t,sd,f in [(-13,95,19,2.55,1,0),(10,72,17,2.95,2,1),(-9,56,15,3.3,3,0),(8,42,15,3.62,1,1),(-.5,33,15,3.92,2,0),(-8,24,13,4.12,3,1)]];S['bt']=[3.62,3.92,4.12]
+        S['b']=[Burst((roady(y)+x,y,roadz(x,y)-.1),s,t,sd,f,em=.16) for x,y,s,t,sd,f in [(-13,95,19,2.55,1,0),(10,72,17,2.95,2,1),(-9,56,15,3.3,3,0),(8,42,15,3.62,1,1),(-.5,33,15,3.92,2,0),(-8,24,13,4.12,3,1)]];S['bt']=[3.62,3.92,4.12]
     if shot=='D2':
         l=sky(.07,.46,(.9,.55,.30),1.4,.8);l.energy=3.4;setmist(dens=.011,H=14,wisp=.03,lum=.44);S['dead']=1
-        B=[(-4.5,8,12,-.25,1,0),(5.5,1,11,.10,2,1),(-8,-6,13,.38,3,0),(3.8,14,11,.60,1,1),(-3.5,3,10,.86,2,0),(9,-2,14,1.10,3,1),(-6,16,13,1.34,1,1),(4.2,-8,11,1.56,2,1),(.5,10,12,1.80,3,0),(-9,4,13,1.98,1,0)];S['b']=[Burst((x,y,roadz(x,y)-.1),s,t,sd,f,em=.5) for x,y,s,t,sd,f in B];S['bt']=[b[3] for b in B]
+        B=[(-4.5,8,12,-.25,1,0),(5.5,1,11,.10,2,1),(-8,-6,13,.38,3,0),(3.8,14,11,.60,1,1),(-3.5,3,10,.86,2,0),(9,-2,14,1.10,3,1),(-6,16,13,1.34,1,1),(4.2,-8,11,1.5,2,1),(2.6,9,11,1.66,3,0),(-5,4,13,1.86,1,0)];S['b']=[Burst((x,y,roadz(x,y)-.1),s,t,sd,f,em=.16) for x,y,s,t,sd,f in B];S['bt']=[b[3] for b in B]
     S['cam']=camera();return S
 def fl(S,p,q,e,size=3):
     f=D.lights.new('fill','AREA');f.energy=e;f.size=size;f.color=(1,.985,.95);o=link(D.objects.new('fill',f));o.location=p;o.rotation_euler=(V(q)-V(p)).to_track_quat('-Z','Y').to_euler()
 # ============================================================ THE HILL FROM THE AIR (1 unit = 10 m)
 def relz(x,y):
-    r=math.hypot(x*.82,y);return 15*math.exp(-(r/15.5)**2.4)*(1+.10*fbm(x,y,3,.10))+1.1*fbm(x,y,4,.022,2)+.35*fbm(x,y,4,.16,5)*math.exp(-(r/30)**2)+max(0,y-150)*.10
+    r=math.hypot(x*.95,y);return 12.5*math.exp(-(r/14.2)**2.6)*(1+.16*fbm(x,y,3,.13))+1.1*fbm(x,y,4,.022,2)+.35*fbm(x,y,4,.16,5)*math.exp(-(r/30)**2)+max(0,y-150)*.10
 def relief(shot):
     S={};gm=mat('field',.15,.95,.6,.055,.5,1.2);lf=mat('leaf',.045,.85,.6,.4,0);rf=mat('roof',.09,.8,.3,2,.3,9);wl=mat('wall',.42,.9,.25,2,.2,9);rd=mat('road',.40,.9,.2,.3,0)
     xs=np.concatenate([np.arange(-240,-60,5.),np.arange(-60,60,.7),np.arange(60,241,5.)]);ys=np.concatenate([np.arange(-90,-60,3.),np.arange(-60,60,.7),np.arange(60,420,6.)]);ground(relz,0,0,0,0,1,gm,warp=(xs,ys));r=rng(6);B=[]
@@ -130,10 +131,10 @@ def relief(shot):
         x,y=r.uniform(-100,100),r.uniform(-60,170);a=r.choice([.25,1.82])+r.uniform(-.1,.1);n=r.randint(10,34)
         for i in range(n):
             u,v=x+math.cos(a)*i*.85,y+math.sin(a)*i*.85
-            if math.hypot(u*.82,v)>19:B.append((u,v,relz(u,v),r.uniform(.55,1.15)))
-    for i in range(900):
-        a=r.uniform(0,6.28);q=r.gauss(14.5,2.2);u,v=q*math.cos(a)/.82,q*math.sin(a)
-        if mn.noise(V((u*.12,v*.12,3)))>-.05:B.append((u,v,relz(u,v),r.uniform(.6,1.3)))
+            if math.hypot(u*.82,v)>19:B.append((u,v,relz(u,v),r.uniform(.45,.9)))
+    for i in range(420):
+        a=r.uniform(0,6.28);q=r.gauss(15.2,1.3);u,v=q*math.cos(a)/.82,q*math.sin(a)
+        if mn.noise(V((u*.12,v*.12,3)))>-.05:B.append((u,v,relz(u,v),r.uniform(.45,.9)))
     bushes(B,lf,4,1.,260,.16)
     for pts in([(-120,-34),(-60,-30),(-34,-26),(0,-31),(36,-27),(80,-34),(130,-30)],[(-31,-60),(-33,-26),(-35,0),(-30,26),(-12,40),(20,44),(70,38),(120,52)],[(36,-27),(39,0),(30,30),(20,44)]):
         v=[];f=[];Q=[]
@@ -148,35 +149,36 @@ def relief(shot):
         return e
     for i in range(62):
         x,y=r.gauss(-37,4.5),r.gauss(-6,8)
-        if abs(x+34.5)<1.3 or math.hypot(x*.82,y)<21:continue
+        if abs(x+34.5)<1.3 or x>-31 or math.hypot(x*.82,y)<21:continue
         house(x,y,r.choice([0,1.57])+r.uniform(-.2,.2),r.uniform(.45,.75),r.uniform(.6,1.2),r.uniform(.7,1.1))
     house(-40,-4,.2,1.,2.4,2.0);e=empty('ch',(-39.6,-7,relz(-40,-7)));box('tw',(1.3,1.3,4.6),wl,(0,0,2.3),par=e);lathe('sp',[(1.0,4.6),(0,8.2)],rf,(0,0,0),(0,0,.785),e,4,False)
     lt=lodtank();S['tk']=[]
-    for a0,n in((0,8),(1,8),(2,8),(3,8)):   # N S E W
+    for a0,n in((0,5),(1,5),(2,5),(3,5)):   # N S E W
         for i in range(n):
-            t=(i-(n-1)/2)*3.7;d=31+(i%2)*4.2;x,y=[(t,d),(t,-d),(d*1.18,t),(-d*.98,t+4)][a0]
-            if a0==3:x=-28.5-(i%2)*2
-            o=inst(lt,(x,y,relz(x,y)+.02),(0,0,math.atan2(-y,-x)-math.pi/2),.40);S['tk'].append((o,V((x,y,0))))
+            t=(i-(n-1)/2)*6.4+(1.2 if a0>1 else 0);d=[27,26.5,24.5,24][a0]+(i%2)*4.4;x,y=[(t,d),(t,-d),(d,t),(-d,t)][a0]
+            o=inst(lt,(x,y,relz(x,y)+.02),(0,0,math.atan2(-y,-x)-math.pi/2),.74);S['tk'].append((o,V((x,y,0))))
     pt=mat('pt',.02,.9,0,3,0);q=[]
     man_=empty('sm');rod('b',(0,0,0),(0,0,.13),.035,pt,man_);cyl('h',.03,.04,pt,(0,0,.16),(0,0,0),man_,8);mj=join(man_)
-    for i in range(700):a=r.uniform(0,6.28);d=9.5*math.sqrt(r.random());x,y=d*math.cos(a)/.82,d*math.sin(a);q.append((x,y,relz(x,y),2.1,a))
+    for i in range(700):a=r.uniform(0,6.28);d=8.6*math.sqrt(r.random());x,y=d*math.cos(a)/.82,d*math.sin(a);q.append((x,y,relz(x,y),4.2,a))
     scatter(mj,q);S['cam']=camera()
     if shot=='A2':
-        l=sky(.10,.50,(-.75,.62,.42),1.3,.5);l.energy=3.6;setmist(dens=.0075,H=3.4,z0=-1,wisp=.035,lum=.52);S['ar']=[];red=mat('red',emit=(1,.045,.02,1.5),mistOn=False)
+        l=sky(.10,.50,(-.75,.62,.42),1.3,.5);l.energy=3.6;setmist(dens=.0075,H=3.4,z0=-1,wisp=.035,lum=.52);S['ar']=[];red=mat('red',emit=(.62,.004,.002,1.0),mistOn=False)
         for a,t in((math.pi/2,5.05),(-math.pi/2,5.71),(0,6.38),(math.pi,6.98)):
-            v=[];f=[];n=16;d0,d1=(27.5,15.6) if a not in(0,math.pi) else (32,19)
+            v=[];f=[];n=16;d0,d1=(23.5,12.2) if a not in(0,math.pi) else (22,12.6)
             for i in range(n+1):
                 k=i/n;d=d0+(d1-d0)*k;w=1.5 if k<.62 else 3.3*(1-(k-.62)/.38)
                 if abs(k-.625)<.01:w=3.3
-                for s in(-1,1):x=math.cos(a)*d-math.sin(a)*w*s;y=math.sin(a)*d+math.cos(a)*w*s;v.append((x,y,max(relz(x,y),relz(math.cos(a)*d,math.sin(a)*d))+.9))
+                for s in(-1,1):x=math.cos(a)*d-math.sin(a)*w*s;y=math.sin(a)*d+math.cos(a)*w*s;v.append((x,y,max(relz(x,y),relz(math.cos(a)*d,math.sin(a)*d))+1.3))
                 if i:f.append((2*i-2,2*i-1,2*i+1,2*i))
             S['ar'].append((obj('ar',mesh('ar',v,f),red),t-3.95,a))
         S['b']=[Burst((x,y,relz(x,y)-.1),s,t,sd,f,light=.5,em=.55) for x,y,s,t,sd,f in [(4,9,4.6,.1,1,0),(-7,3,4.2,.8,2,1),(8,-3,4.5,1.5,3,0),(-3,11,4.4,2.1,1,1),(2,-8,4.2,2.7,2,0),(-9,-3,4.3,3.2,3,1)]]
     else:
         l=sky(.02,.13,(-.75,.62,.30),1.2,.6);l.energy=.75;setmist(dens=.006,H=5,z0=-1,wisp=.035,lum=.10);S['b']=[];q=rng(9)
-        for i in range(34):
-            a=-math.pi/2+i/34*2*math.pi*1.0;R=21.5+q.uniform(-1,1.4);t=.02+i*.034+q.uniform(-.03,.05) if i<34 else 0;x,y=R*math.cos(a)/.86,R*math.sin(a);S['b'].append(Burst((x,y,relz(x,y)-.1),q.uniform(6,8.5),t,1+i%3,i%2,light=1.1,em=.42))
-        for i in range(22):a=q.uniform(0,6.28);R=24+q.uniform(-1,3);x,y=R*math.cos(a)/.86,R*math.sin(a);S['b'].append(Burst((x,y,relz(x,y)-.1),q.uniform(6,8.5),1.15+i*.05,1+i%3,i%2,light=1.1,em=.42))
+        for w in range(4):
+            for i in range(20):a=-math.pi/2+(i+w*.5)/20*2*math.pi*(1 if w%2 else -1);R=18.6+q.uniform(-1,1)+w*.7;x,y=R*math.cos(a)*1.02,R*math.sin(a);S['b'].append(Burst((x,y,relz(x,y)-.1),q.uniform(6.5,9),-.05+w*.56+i*.027+q.uniform(-.02,.03),1+(i+w)%3,i%2,light=.8,em=.07))
+        for i in range(40):
+            a=i/40*2*math.pi;R=18+q.uniform(-1,2);x,y=R*math.cos(a)*1.02,R*math.sin(a);z=relz(x,y)-.05
+            for k in range(9):S['b'].append(Burst((x,y,z),q.uniform(4.0,5.6),.10+(i%20)*.02+k*.25+q.uniform(-.05,.05),1+(i+k)%3,k%2,light=0,em=.05))
     return S
 # ============================================================ SMALL THINGS: canteen, cartridges
 def macro(shot):
@@ -207,13 +209,13 @@ def macro(shot):
     l=sky(.10,.55,(-.55,1,.42),1.4,.5);l.energy=3.4;setmist(dens=.05,H=2,wisp=1.2,lum=.42);S['cam']=camera();fl(S,(.9,-1.1,.9),(0,0,.05),3.2,.8);return S
 # ============================================================ shot timing (seconds inside the shot)
 def valley(S,t):
-    for i,o in enumerate(S['col']):x=-250+i*46+t*9;y=560+90*math.sin(x*.004)+x*.22;o.location=(x,y,S['vz'](x,y)+1.2);o.rotation_euler=(0,0,math.atan(.22+.36*math.cos(x*.004))-math.pi/2)
-A1P=(( .62,-2.35,1.02),(-.35,3.0,1.02),32)
+    for i,o in enumerate(S['col']):x=-170+i*40+t*9;y=330+90*math.sin(x*.004)+x*.22;o.location=(x,y,S['vz'](x,y)+1.2);o.rotation_euler=(0,0,math.atan(.22+.36*math.cos(x*.004))-math.pi/2)
+A1P=(( .30,-1.75,1.62),(-.38,3.2,.86),30)
 def pose(shot,S,t):
     c=S['cam']
-    if shot=='A1':k=ss(-.6,3.95,t)*1.0-ss(-.6,3.95,0);k/=1-ss(-.6,3.95,0);p=lerp(A1P[0],(1.5,-10.5,4.6),k);q=lerp(A1P[1],(0,9,.6),k);aim(c,p+shake(t,[.02,.62,1.25,1.9],.05),q,.02*k);lens(c,A1P[2]-4*k,None)
+    if shot=='A1':k=ss(-.6,3.95,t)*1.0-ss(-.6,3.95,0);k/=1-ss(-.6,3.95,0);p=lerp(A1P[0],(1.5,-10.5,4.6),k);q=lerp(A1P[1],(0,9,.6),k);aim(c,p+shake(t,[0,.45,1.05,1.65,2.7],.06),q,.02*k);lens(c,A1P[2]-4*k,None)
     if shot=='F':k=ss(0,2.75,t);p=lerp((-2.0,-13,7.6),A1P[0],k);q=lerp((0,16,-1.5),A1P[1],k);aim(c,p,q,-.02*(1-k));lens(c,mix(26,A1P[2],k),None)
-    if shot=='C':k=ss(0,2.45,t);aim(c,lerp((1.35,-.55,1.55),(1.05,.35,1.62),k),lerp((-.3,16,-1.6),(-.6,16,-2.0),k),0);lens(c,40);setmist(dens=mix(.018,.0009,ss(.15,1.7,t)));valley(S,t)
+    if shot=='C':k=ss(0,2.45,t);aim(c,lerp((1.75,10.3,hillz(.6,14.2)+2.25),(1.45,11.1,hillz(.6,14.2)+2.0),k),lerp((-1.2,30,hillz(.6,14.2)-1.6),(-1.5,30,hillz(.6,14.2)-2.6),k),0);lens(c,36);setmist(dens=mix(.016,.0007,ss(.1,1.5,t)));valley(S,t)
     if shot in('R','R2'):
         T=t if shot=='R' else 1.8+t;fk=.55+.45*math.sin(T*23)*math.sin(T*7.7);k=mix(1,.42,ss(.2,1.7,T))*(1 if fk>.35 else .35)
         if shot=='R2':k=(.42 if fk>.2 else .12)*(1-ss(.72,.86,t))+(.5 if .93<t<.98 else 0)
@@ -228,21 +230,21 @@ def pose(shot,S,t):
         if shot=='D0':
             p['T'].rotation_euler=(0,0,.10*math.sin(t*.8+.3)-.04);p['G'].rotation_euler=(.03,0,0);m.rotation_euler=(0,0,.35*math.sin(t*1.1-.7)-.25);k=ss(0,3.5,t);aim(c,lerp((3.3,7.4,.75),(2.5,9.7,1.25),k),(x-.15,y+.2+.6*k,2.15-.15*k),-.03);lens(c,mix(33,38,k),None)
         else:
-            du=ss(3.95,4.2,t);m.location=(-.36,-.42,.16-.62*du);m.rotation_euler=(0,0,.16*math.sin(t*1.25));w=p['e'].matrix_basis@V((.10,-2.55,3.72));aim(c,V((x+.42,y-2.75,3.72))+shake(t,S['bt'],.16)+V((0,.18*t,0)),(roady(y+30)*.8,y+24,1.5),.02+.10*math.exp(-max(0,t-3.95)*3)*(t>3.95));lens(c,30,None)
+            du=ss(3.95,4.2,t);m.location=(-.36,-.42,.16-.62*du);m.rotation_euler=(0,0,.16*math.sin(t*1.25));w=p['e'].matrix_basis@V((.10,-2.55,3.72));aim(c,V((x-.02,y-2.35,3.74))+shake(t,S['bt'],.16)+V((0,.18*t,0)),(roady(y+30)*.8+.3,y+24,1.2),.02+.10*math.exp(-max(0,t-3.95)*3)*(t>3.95));lens(c,30,None)
     if shot=='D2':
         for i,o in enumerate(S['f']):yy=12.5-i*9.5+1.6*min(t,1.0);o.location=(roady(yy)+[0,.4,-.7,.3][i]*ss(.3,1.6,t),yy,roadz(roady(yy)+1.3,yy)+.05);o.rotation_euler=(0,0,[0,.28,-.34,.2][i]*ss(.3,1.6,t))
-        k=t/2.25;aim(c,lerp((13.5,25,6.8),(11.5,22.5,5.4),k)+shake(t,S['bt'],.22),(-.6,3.5,2.9),.07);lens(c,33,None)
+        k=t/2.25;aim(c,lerp((3.4,29,7.6),(2.6,25.5,6.2),k)+shake(t,S['bt'],.25),(.2,2.5,2.0),.06);lens(c,33,None)
     if shot=='A2':
-        k=ss(-.4,4.4,t);a=-math.pi/2+.10+.16*k;R=mix(88,78,k);aim(c,(R*math.cos(a),R*math.sin(a),mix(60,55,k)),(0,1.5,2),0);lens(c,31)
+        k=ss(-.4,4.4,t);a=-math.pi/2+.06+.14*k;R=mix(62,56,k);aim(c,(R*math.cos(a),R*math.sin(a),mix(74,69,k)),(0,1.0,1),0);lens(c,31)
         for o,t0,q in S['ar']:
             u=ss(0,.22,t-t0);o.hide_render=u<=0;pu=1+.5*math.sin(max(0,t-t0)*7);d=(1-u)*9-.7*pu;o.location=(math.cos(q)*d,math.sin(q)*d,(1-u)*3)
-    if shot=='E':k=ss(-.4,2.6,t);a=-math.pi/2-.22+.30*k;R=mix(76,66,k);aim(c,V((R*math.cos(a),R*math.sin(a),mix(46,38,k)))+shake(t,[.02,.4,.8,1.2,1.6],.5),(0,1,3.5),0);lens(c,33)
+    if shot=='E':k=ss(-.4,2.6,t);a=-math.pi/2-.22+.30*k;R=mix(64,56,k);aim(c,V((R*math.cos(a),R*math.sin(a),mix(47,40,k)))+shake(t,[.02,.4,.8,1.2,1.6],.5),(0,1,3.5),0);lens(c,33)
     if shot=='W':
         m=S['mouth'];k=t/1.05;aim(c,lerp((-.16,-.50,.20),(-.13,-.43,.17),k),(.035,.02,.085),.02);lens(c,46,.47,3.2);d=S['drop']
         if t<.42:g=ss(-.3,.42,t);d.location=(m.x,m.y,m.z-.004);d.scale=(g,g,g);S['pud'].scale=(.01,.01,.01)
         else:zz=m.z-.004-4.9*(t-.42)**2;h=zz<S['zf'];d.location=(m.x,m.y,zz);d.scale=(1,1,1) if not h else (0,0,0);u=min(1,(t-.42-math.sqrt(max(0,(m.z-S['zf'])/4.9)))/.10) if h else 0;S['pud'].scale=(max(.01,u),)*3
     if shot=='AM':
-        k=t/1.4;aim(c,lerp((.10,-.40,.23),(.07,-.33,.19),k),(.005,.005,.055),-.03);lens(c,48,.40,4);u=t/.38;e=S['c']
+        k=t/1.4;aim(c,lerp((.10,-.40,.23),(.07,-.33,.19),k),(.028,.0,.048),-.03);lens(c,50,.40,5);u=t/.38;e=S['c']
         if u<1:e.location=(.05,-.05,S['zt']+.20*(1-u*u));e.rotation_euler=(1.0+2.2*u,.4,2.2+1.5*u)
         else:w=1-math.exp(-(t-.38)*5);b=abs(math.sin((t-.38)*17))*.013*math.exp(-(t-.38)*8);e.location=(.055+.012*w,-.05-.008*w,S['zt']+b);e.rotation_euler=(math.pi/2+b*9,w*2.5,2.35+.35*w)
     for b in S.get('b',[]):b.at(t,b.t0*0+c.location.z,None) if 0 else b.at(t,c.location)
