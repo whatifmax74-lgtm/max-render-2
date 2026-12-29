@@ -25,7 +25,7 @@ def hillz(x,y):
         if d<2.2:z+=-.95*(1-ss(q-.12,q+.12,d))+.20*math.exp(-((d-q-.30)/.24)**2)*(1+.6*mn.noise(V((x*2,y*2,1))))
     return z
 def hill(shot):
-    night=shot in('R','R2');far=shot in('A1','F','C')
+    night=shot in('R','R2','G');far=shot in('A1','F','C')
     gm=mat('dirt',.085,.95,.5,1.1,.7,9);gr=mat('grass',.13,.8,.5,.35,0,40);rk=mat('rock',.24,.85,.45,2.2,.7,14);lf=mat('leaf',.05,.8,.6,.4,0)
     xs=np.concatenate([np.arange(-90,-22,2.),np.arange(-22,22,.16 if shot!='C' else .3),np.arange(22,91,2.)]);ys=np.concatenate([np.arange(-26,-9,.6),np.arange(-9,16,.16 if shot!='C' else .3),np.arange(16,130,1.6)])
     ground(hillz,0,0,0,0,1,gm,warp=(xs,ys));r=rng(3);P=[]
@@ -224,6 +224,11 @@ def pose(shot,S,t):
         x,y,z=S['R'].location
         if shot=='R':u=ss(-.5,1.8,t);aim(c,lerp((x+.62,y-1.25,z+.62),(x+.42,y-.88,z+.44),u),(x-.02,y,z+.30),.03);lens(c,40,(V((x+.4,y-.9,z+.45))-V((x+.05,y-.15,z+.22))).length+.42*(1-u)+.02,4)
         else:u=t/1.6;aim(c,lerp((x+.75,y-1.75,z+.72),(x+.62,y-1.52,z+.66),u),(x-.28,y+.25,z+.46),-.03);lens(c,38,1.62,5)
+    if shot=='G':   # last shot: the dial fights, goes dark, then one weak glow now and then
+        fk=.55+.45*math.sin(t*23)*math.sin(t*7.7);k=(.62 if fk>.3 else .20)*(1-ss(1.75,2.0,t))
+        gl=sum(a*math.exp(-((t-q)/w)**2) for q,w,a in((3.15,.10,.16),(3.40,.16,.24),(4.75,.12,.18),(5.02,.20,.30)));k=max(k,gl,.0)
+        S['dial'].inputs[1].default_value=.006+4.2*k;S['lamp'].inputs[1].default_value=.012+36*k;S['gl'].data.energy=.55*k;S['nd'].rotation_euler=(0,mix(-.9,.55,min(1,k*1.5))+.05*math.sin(t*31)*(k>.1),0)
+        x,y,z=S['R'].location;u=ss(-.8,6.4,t);P=lerp((x+.40,y-1.02,z+.42),(x+.30,y-.80,z+.36),u);aim(c,P,(x+.0,y,z+.235),.02);lens(c,36,(P-V((x+.05,y-.15,z+.22))).length,4)
     if shot in('D0','D1'):
         p=S['p'];v=2.3 if shot=='D0' else 4.2;y=(-3.6 if shot=='D0' else 0)+v*t;x=roady(y);a=-math.atan((roady(y+1)-roady(y-1))/2);p['e'].location=(x,y,roadz(x+1.3,y)*.5+roadz(x-1.3,y)*.5+.05+.012*math.sin(t*17));p['e'].rotation_euler=(.008*math.sin(t*5.3)+.004*math.sin(t*19),.006*math.sin(t*7.1),a);p['tracks'](v*t)
         for i,o in enumerate(S['f']):yy=y-(13+i*12.5) if shot=='D0' else y+(9999);o.location=(roady(yy),yy,roadz(roady(yy)+1.3,yy)+.05);o.rotation_euler=(0,0,0)
@@ -249,7 +254,7 @@ def pose(shot,S,t):
         if u<1:e.location=(.05,-.05,S['zt']+.20*(1-u*u));e.rotation_euler=(1.0+2.2*u,.4,2.2+1.5*u)
         else:w=1-math.exp(-(t-.38)*5);b=abs(math.sin((t-.38)*17))*.013*math.exp(-(t-.38)*8);e.location=(.055+.012*w,-.05-.008*w,S['zt']+b);e.rotation_euler=(math.pi/2+b*9,w*2.5,2.35+.35*w)
     for b in S.get('b',[]):b.at(t,b.t0*0+c.location.z,None) if 0 else b.at(t,c.location)
-SET=dict(A1=hill,F=hill,C=hill,R=hill,R2=hill,D0=road,D1=road,D2=road,A2=relief,E=relief,W=macro,AM=macro)
-EXPO=dict(A1=.55,F=.55,C=.45,R=1.25,R2=1.2,D0=.55,D1=.45,D2=.6,A2=.6,E=1.1,W=.45,AM=.45)
-START=dict(A1=0,A2=3.95,W=9.0,AM=10.05,C=12.95,D0=15.4,D1=21.55,D2=25.9,E=29.3,R=35.4,R2=39.35,F=40.95)
-END=dict(A1=3.95,A2=7.65,W=10.05,AM=11.45,C=15.4,D0=18.9,D1=25.9,D2=28.15,E=31.65,R=37.2,R2=40.95,F=43.85)
+SET=dict(A1=hill,F=hill,C=hill,R=hill,R2=hill,G=hill,D0=road,D1=road,D2=road,A2=relief,E=relief,W=macro,AM=macro)
+EXPO=dict(A1=.55,F=.55,C=.45,R=1.25,R2=1.2,G=1.35,D0=.55,D1=.45,D2=.6,A2=.6,E=1.1,W=.45,AM=.45)
+START=dict(A1=0,A2=3.95,W=9.0,AM=10.05,C=12.95,D0=15.4,D1=21.55,D2=25.9,E=29.3,R=35.4,R2=39.35,F=40.95,G=43.83)
+END=dict(A1=3.95,A2=7.65,W=10.05,AM=11.45,C=15.4,D0=18.9,D1=25.9,D2=28.15,E=31.65,R=37.2,R2=40.95,F=43.85,G=49.5)
