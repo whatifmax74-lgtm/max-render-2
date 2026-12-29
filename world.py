@@ -1,7 +1,7 @@
 from lib import *
 # ---------- Panther (real sizes in metres). local y = forward, origin on the ground in the middle
 def panther(par=None,open_hatch=True,detail=True):
-    e=par or empty('panther');a=mat('armor',.125,.58,.5,1.6,.14,38);dk=mat('dark',.03,.6,.4,6,.2,40);tr=mat('track',.06,.5,.5,8,.35,30,metal=.5);ru=mat('rubber',.03,.8,.3,8,.2,50);st=mat('steel',.09,.38,.3,20,.05,90,metal=.6);wd=mat('wood',.13,.5,.3,14,.12,60)
+    e=par or empty('panther');a=mat('armor',.125,.58,.5,1.6,.06,38);dk=mat('dark',.03,.6,.4,6,.2,40);tr=mat('track',.06,.5,.5,8,.35,30,metal=.5);ru=mat('rubber',.03,.8,.3,8,.2,50);st=mat('steel',.09,.38,.3,20,.05,90,metal=.6);wd=mat('wood',.13,.5,.3,14,.12,60)
     plate('hull',[(-3.15,.55),(2.55,.55),(3.28,1.02),(1.62,1.95),(-3.35,1.95),(-3.05,.75)],1.86,a,e,bev=.02)   # lower tub + glacis
     # upper hull with sloped sides
     ys=[(-3.35,1.95,1.14),(3.27,1.03,1.14)]
@@ -17,7 +17,7 @@ def panther(par=None,open_hatch=True,detail=True):
             for k in range(16):b=k*math.pi/8;cyl('bolt',.012,.03,a,(s*.045,.29*math.cos(b),.29*math.sin(b)),(0,math.pi/2,0),w,6)
         for y,z,r in((2.86,.80,.38),(-2.72,.62,.31)):
             w=empty('spr',(s*1.33,y,z),(0,0,0),e);w['wheel']=1;lathe('sp',[(0,.1),(.12,.1),(.15,.03),(.27,.03),(.30,.08),(r,.08),(r,-.08),(0,-.08)],a,(0,0,0),(0,s*math.pi/2,0),w,32)
-            for k in range(16):b=k*math.pi/8;box('tooth',(.16,.07,.05),st,(0,r*math.cos(b),r*math.sin(b)),(b,0,0),w,bev=.01)
+            for k in range(16):b=k*math.pi/8;box('tooth',(.16,.07,.05),tr,(0,r*math.cos(b),r*math.sin(b)),(b,0,0),w,bev=.01)
     # tracks: links along a loop
     def loop():
         P=[];n=14
@@ -70,7 +70,7 @@ def panther(par=None,open_hatch=True,detail=True):
     ant=rod('ant',(.9,-2.9,1.9),(.86,-3.1,4.1),.006,st,e)
     return dict(e=e,T=T,G=G,tracks=tracks)
 def commander(T):   # bust in the cupola
-    c=empty('cmd',(-.36,-.42,.16),(0,0,0),T);cl=mat('wool_ge',.05,.9,.4,6,.45,170);P=dict(pel=(0,0,.45),ch=(0,.02,.92),hd=(0,.06,1.24),pit=0,hR=(.27,.30,1.02),hL=(-.27,.30,1.02),eR=(1,-.3,.1),eL=(-1,-.3,.1),dR=(0,1,-.4),dL=(0,1,-.4))
+    c=empty('cmd',(-.36,-.42,.30),(0,0,0),T);cl=mat('wool_ge',.05,.9,.4,6,.45,170);P=dict(pel=(0,0,.45),ch=(0,.02,.92),hd=(0,.06,1.24),pit=0,hR=(.27,.30,1.02),hL=(-.27,.30,1.02),eR=(1,-.3,.1),eL=(-1,-.3,.1),dR=(0,1,-.4),dL=(0,1,-.4))
     man(c,P,'ge',gear=False,vox=.012);H=[o for o in c.children if o.name.startswith('head')][0];dk=mat('capc',.045,.85,.3,10,.3,160);bk=mat('black2',.02,.35,.3,14,.1,60);
     lathe('band',[(.088,.045),(.090,.085),(.0,.09)],bk,(0,.0,.012),(-.06,0,0),H,36).scale=(.92,1.12,1);q=lathe('top',[(.088,.08),(.135,.125),(.140,.137),(.12,.150),(.0,.155)],dk,(0,.0,.012),(-.10,0,0),H,40);q.scale=(.92,1.10,1)
     v=[];f=[]
@@ -143,16 +143,16 @@ def inst(o,loc,rot=(0,0,0),s=1):q=link(D.objects.new(o.name,o.data));q.location=
 
 class Burst:
     def __init__(s,loc,size,t0,seed,flip=False,light=1.,em=.55):
-        s.t0,s.seed,s.light=t0,seed,light;w=size/2;me=mesh('bp',[(-w,0,-.03*size),(w,0,-.03*size),(w,0,size*.97),(-w,0,size*.97)],[(0,1,2,3)]);uv=me.uv_layers.new();q=[(0,0),(1,0),(1,1),(0,1)]
+        s.t0,s.seed,s.light=t0,seed,light;s.tilt=0;w=size/2;me=mesh('bp',[(-w,0,-.03*size),(w,0,-.03*size),(w,0,size*.97),(-w,0,size*.97)],[(0,1,2,3)]);uv=me.uv_layers.new();q=[(0,0),(1,0),(1,1),(0,1)]
         for i in range(4):uv.data[i].uv=(1-q[i][0],q[i][1]) if flip else q[i]
-        m=D.materials.new('bm');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear();o=N.new('ShaderNodeOutputMaterial');s.im=N.new('ShaderNodeTexImage');s.im.extension='CLIP';e=N.new('ShaderNodeEmission');s.e=e;L.new(s.im.outputs[0],e.inputs[0]);hs=N.new('ShaderNodeSeparateColor');hs.mode='HSV';L.new(s.im.outputs[0],hs.inputs[0]);ml=N.new('ShaderNodeMath');ml.operation='MULTIPLY_ADD';L.new(hs.outputs[1],ml.inputs[0]);ml.inputs[1].default_value=3.2;ml.inputs[2].default_value=em;L.new(ml.outputs[0],e.inputs[1]);g=N.new('ShaderNodeGroup');g.node_tree=mist();L.new(e.outputs[0],g.inputs[0]);t=N.new('ShaderNodeBsdfTransparent');mx=N.new('ShaderNodeMixShader');L.new(s.im.outputs[1],mx.inputs[0]);L.new(t.outputs[0],mx.inputs[1]);L.new(g.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],o.inputs[0]);me.materials.append(m)
+        m=D.materials.new('bm');m.use_nodes=True;N=m.node_tree.nodes;L=m.node_tree.links;N.clear();o=N.new('ShaderNodeOutputMaterial');s.im=N.new('ShaderNodeTexImage');s.im.extension='CLIP';e=N.new('ShaderNodeEmission');s.e=e;L.new(s.im.outputs[0],e.inputs[0]);hs=N.new('ShaderNodeSeparateColor');hs.mode='HSV';L.new(s.im.outputs[0],hs.inputs[0]);ml=N.new('ShaderNodeMath');ml.operation='MULTIPLY_ADD';L.new(hs.outputs[1],ml.inputs[0]);ml.inputs[1].default_value=1.7;ml.inputs[2].default_value=em;L.new(ml.outputs[0],e.inputs[1]);g=N.new('ShaderNodeGroup');g.node_tree=mist();L.new(e.outputs[0],g.inputs[0]);t=N.new('ShaderNodeBsdfTransparent');mx=N.new('ShaderNodeMixShader');L.new(s.im.outputs[1],mx.inputs[0]);L.new(t.outputs[0],mx.inputs[1]);L.new(g.outputs[0],mx.inputs[2]);L.new(mx.outputs[0],o.inputs[0]);me.materials.append(m)
         s.o=obj('burst',me,None,loc);s.o.visible_shadow=True;s.o.visible_diffuse=False;l=D.lights.new('bl','POINT');l.color=(1,.42,.10);l.shadow_soft_size=size*.12;s.l=link(D.objects.new('bl',l));s.l.location=V(loc)+V((0,0,size*.16));s.size=size
     def at(s,t,cam):
         f=int((t-s.t0)*24);on=0<=f<48;s.o.hide_render=not on;p=math.exp(-(t-s.t0)*8) if t>=s.t0 else 0;s.l.data.energy=s.light*s.size**2*260*p;s.l.hide_render=p<.02 or s.light==0
         if on:
             k=(s.seed,f)
             if k not in BI:BI[k]=D.images.load(f'{HERE}/boom/{s.seed}_{f:02d}.png')
-            s.im.image=BI[k];d=V(cam)-s.o.location;s.o.rotation_euler=(0,0,math.atan2(d.y,d.x)+math.pi/2);s.o.rotation_euler.x=0
+            s.im.image=BI[k];d=V(cam)-s.o.location;s.o.rotation_euler=(0,0,math.atan2(d.y,d.x)+math.pi/2);s.o.rotation_euler.x=-s.tilt*math.atan2(d.z,math.hypot(d.x,d.y))
 def sky(top=.10,hor=.45,sun=(0,1,.1),glow=1.6,cl=.5,amb=1.):
     S=C.scene;w=D.worlds.new('w');S.world=w;w.use_nodes=True;N=w.node_tree.nodes;L=w.node_tree.links;N.clear();o=N.new('ShaderNodeOutputWorld');b=N.new('ShaderNodeBackground');geo=N.new('ShaderNodeTexCoord');sp=N.new('ShaderNodeSeparateXYZ');L.new(geo.outputs['Generated'],sp.inputs[0])
     def mt(op,a,b_=None):

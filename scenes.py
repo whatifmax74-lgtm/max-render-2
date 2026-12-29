@@ -68,7 +68,7 @@ def hill(shot):
             inst(men[r.choice(['kneel','kneel','stand','radio'])],(x,y,hillz(x,y)-.02),(0,0,r.uniform(-.7,.7)),r.uniform(.96,1.04))
     S={'men':men}
     if shot in('A1','F'):
-        l=sky(.05,.58,(-.16,1,.13),2.6,1.15);l.energy=3.8;setmist(dens=.0034,H=26,z0=-6,wisp=.012,lum=.58)
+        l=sky(.05,.58,(-.16,1,.13),2.6,1.15);l.energy=5.;fl(S,(5,-9,7),(0,4,0),900,6);setmist(dens=.0034,H=26,z0=-6,wisp=.012,lum=.58)
         q=rng(5);S['b']=[Burst((x,y,hillz(x,y)-.3 if y<100 else -80),s,t,sd,fl,light=.8,em=.16) for x,y,s,t,sd,fl in [(3.6,27,17,-.10,1,0),(-9,31,17,.45,2,1),(13,36,20,1.05,3,0),(-3,28,16,1.65,1,1),(-19,38,22,2.15,2,0),(8,30,17,2.7,3,1),(-10,33,18,3.2,1,0)]]
     if shot=='C':
         e=empty('obs',(.62,14.2,hillz(.62,14.2)-.03),(0,0,.10));soldier('binoc',e);binoculars(e,(0,.265,1.285))
@@ -109,9 +109,9 @@ def road(shot):
     for i in range(3):scatter(join(tree(60+i,lf,wd,8.5,2600,.20)),TR[i])
     S={}
     if shot in('D0','D1'):
-        p=panther();S['p']=p;S['cmd']=commander(p['T'])
+        p=panther(open_hatch=shot=='D0');S['p']=p;S['cmd']=commander(p['T'])
     lt=lodtank();S['f']=[inst(lt,(0,0,0)) for _ in range(4)]
-    if shot=='D0':l=sky(.08,.50,(-.62,-1,.33),1.8,.7);l.energy=4.2;setmist(dens=.0135,H=9,wisp=.05,lum=.50);fl(S,(6,14,5),(0,3,1.6),420)
+    if shot=='D0':l=sky(.08,.50,(-.62,-1,.33),1.8,.7);l.energy=6.5;setmist(dens=.0085,H=9,wisp=.05,lum=.50);fl(S,(6,14,5),(0,3,1.6),650)
     if shot=='D1':
         l=sky(.09,.60,(.22,1,.30),1.8,.7);l.energy=3.8;setmist(dens=.0085,H=14,wisp=.03,lum=.56)
         S['b']=[Burst((roady(y)+x,y,roadz(x,y)-.1),s,t,sd,f,em=.16) for x,y,s,t,sd,f in [(-13,95,19,2.55,1,0),(10,72,17,2.95,2,1),(-9,56,15,3.3,3,0),(8,42,15,3.62,1,1),(-.5,33,15,3.92,2,0),(-8,24,13,4.12,3,1)]];S['bt']=[3.62,3.92,4.12]
@@ -125,7 +125,7 @@ def fl(S,p,q,e,size=3):
 def relz(x,y):
     r=math.hypot(x*.95,y);return 12.5*math.exp(-(r/14.2)**2.6)*(1+.16*fbm(x,y,3,.13))+1.1*fbm(x,y,4,.022,2)+.35*fbm(x,y,4,.16,5)*math.exp(-(r/30)**2)+max(0,y-150)*.10
 def relief(shot):
-    S={};gm=mat('field',.15,.95,.6,.055,.5,1.2);lf=mat('leaf',.045,.85,.6,.4,0);rf=mat('roof',.09,.8,.3,2,.3,9);wl=mat('wall',.42,.9,.25,2,.2,9);rd=mat('road',.40,.9,.2,.3,0)
+    S={};gm=mat('field',.23,.95,.6,.055,.5,1.2);lf=mat('leaf',.045,.85,.6,.4,0);rf=mat('roof',.09,.8,.3,2,.3,9);wl=mat('wall',.42,.9,.25,2,.2,9);rd=mat('road',.40,.9,.2,.3,0)
     xs=np.concatenate([np.arange(-240,-60,5.),np.arange(-60,60,.7),np.arange(60,241,5.)]);ys=np.concatenate([np.arange(-90,-60,3.),np.arange(-60,60,.7),np.arange(60,420,6.)]);ground(relz,0,0,0,0,1,gm,warp=(xs,ys));r=rng(6);B=[]
     for k in range(210):
         x,y=r.uniform(-100,100),r.uniform(-60,170);a=r.choice([.25,1.82])+r.uniform(-.1,.1);n=r.randint(10,34)
@@ -159,12 +159,12 @@ def relief(shot):
             o=inst(lt,(x,y,relz(x,y)+.02),(0,0,math.atan2(-y,-x)-math.pi/2),.74);S['tk'].append((o,V((x,y,0))))
     pt=mat('pt',.02,.9,0,3,0);q=[]
     man_=empty('sm');rod('b',(0,0,0),(0,0,.13),.035,pt,man_);cyl('h',.03,.04,pt,(0,0,.16),(0,0,0),man_,8);mj=join(man_)
-    for i in range(700):a=r.uniform(0,6.28);d=8.6*math.sqrt(r.random());x,y=d*math.cos(a)/.82,d*math.sin(a);q.append((x,y,relz(x,y),4.2,a))
+    for i in range(700):a=r.uniform(0,6.28);d=10.2*math.sqrt(r.random());x,y=d*math.cos(a)/.82,d*math.sin(a);q.append((x,y,relz(x,y),2.3,a))
     scatter(mj,q);S['cam']=camera()
     if shot=='A2':
-        l=sky(.10,.50,(-.75,.62,.42),1.3,.5);l.energy=3.6;setmist(dens=.0075,H=3.4,z0=-1,wisp=.035,lum=.52);S['ar']=[];red=mat('red',emit=(.62,.004,.002,1.0),mistOn=False)
+        l=sky(.10,.50,(-.75,.62,.42),1.3,.5);l.energy=3.6;setmist(dens=.0036,H=3.4,z0=-1,wisp=.035,lum=.52);S['ar']=[];red=mat('red',emit=(.62,.004,.002,1.0),mistOn=False)
         for a,t in((math.pi/2,5.05),(-math.pi/2,5.71),(0,6.38),(math.pi,6.98)):
-            v=[];f=[];n=16;d0,d1=(23.5,12.2) if a not in(0,math.pi) else (22,12.6)
+            v=[];f=[];n=16;d0,d1=(30,12.5) if a>1 and a<3 else (24.5,12.2) if a<0 else (24,12.6)
             for i in range(n+1):
                 k=i/n;d=d0+(d1-d0)*k;w=1.5 if k<.62 else 3.3*(1-(k-.62)/.38)
                 if abs(k-.625)<.01:w=3.3
@@ -178,7 +178,8 @@ def relief(shot):
             for i in range(20):a=-math.pi/2+(i+w*.5)/20*2*math.pi*(1 if w%2 else -1);R=18.6+q.uniform(-1,1)+w*.7;x,y=R*math.cos(a)*1.02,R*math.sin(a);S['b'].append(Burst((x,y,relz(x,y)-.1),q.uniform(6.5,9),-.05+w*.56+i*.027+q.uniform(-.02,.03),1+(i+w)%3,i%2,light=.8,em=.07))
         for i in range(40):
             a=i/40*2*math.pi;R=18+q.uniform(-1,2);x,y=R*math.cos(a)*1.02,R*math.sin(a);z=relz(x,y)-.05
-            for k in range(9):S['b'].append(Burst((x,y,z),q.uniform(4.0,5.6),.10+(i%20)*.02+k*.25+q.uniform(-.05,.05),1+(i+k)%3,k%2,light=0,em=.05))
+            for k in range(9):S['b'].append(Burst((x,y,z),q.uniform(4.6,6.4),.10+(i%20)*.02+k*.25+q.uniform(-.05,.05),1+(i+k)%3,k%2,light=.45 if (i+k)%4==0 else 0,em=.05))
+        for b in S['b']:b.tilt=.75
     return S
 # ============================================================ SMALL THINGS: canteen, cartridges
 def macro(shot):
@@ -230,12 +231,12 @@ def pose(shot,S,t):
         if shot=='D0':
             p['T'].rotation_euler=(0,0,.10*math.sin(t*.8+.3)-.04);p['G'].rotation_euler=(.03,0,0);m.rotation_euler=(0,0,.35*math.sin(t*1.1-.7)-.25);k=ss(0,3.5,t);aim(c,lerp((3.3,7.4,.75),(2.5,9.7,1.25),k),(x-.15,y+.2+.6*k,2.15-.15*k),-.03);lens(c,mix(33,38,k),None)
         else:
-            du=ss(3.95,4.2,t);m.location=(-.36,-.42,.16-.62*du);m.rotation_euler=(0,0,.16*math.sin(t*1.25));w=p['e'].matrix_basis@V((.10,-2.55,3.72));aim(c,V((x-.02,y-2.35,3.74))+shake(t,S['bt'],.16)+V((0,.18*t,0)),(roady(y+30)*.8+.3,y+24,1.2),.02+.10*math.exp(-max(0,t-3.95)*3)*(t>3.95));lens(c,30,None)
+            du=ss(3.95,4.2,t);m.location=(-.36,-.42,.24-.75*du);m.rotation_euler=(0,0,.16*math.sin(t*1.25));w=p['e'].matrix_basis@V((.10,-2.55,3.72));aim(c,V((x-.02,y-2.35,3.74))+shake(t,S['bt'],.16)+V((0,.18*t,0)),(roady(y+30)*.8+.3,y+24,1.2),.02+.10*math.exp(-max(0,t-3.95)*3)*(t>3.95));lens(c,30,None)
     if shot=='D2':
         for i,o in enumerate(S['f']):yy=12.5-i*9.5+1.6*min(t,1.0);o.location=(roady(yy)+[0,.4,-.7,.3][i]*ss(.3,1.6,t),yy,roadz(roady(yy)+1.3,yy)+.05);o.rotation_euler=(0,0,[0,.28,-.34,.2][i]*ss(.3,1.6,t))
         k=t/2.25;aim(c,lerp((3.4,29,7.6),(2.6,25.5,6.2),k)+shake(t,S['bt'],.25),(.2,2.5,2.0),.06);lens(c,33,None)
     if shot=='A2':
-        k=ss(-.4,4.4,t);a=-math.pi/2+.06+.14*k;R=mix(62,56,k);aim(c,(R*math.cos(a),R*math.sin(a),mix(74,69,k)),(0,1.0,1),0);lens(c,31)
+        k=ss(-.4,4.4,t);a=-math.pi/2+.06+.14*k;R=mix(56,50,k);aim(c,(R*math.cos(a),R*math.sin(a),mix(72,66,k)),(0,1.0,1),0);lens(c,31)
         for o,t0,q in S['ar']:
             u=ss(0,.22,t-t0);o.hide_render=u<=0;pu=1+.5*math.sin(max(0,t-t0)*7);d=(1-u)*9-.7*pu;o.location=(math.cos(q)*d,math.sin(q)*d,(1-u)*3)
     if shot=='E':k=ss(-.4,2.6,t);a=-math.pi/2-.22+.30*k;R=mix(64,56,k);aim(c,V((R*math.cos(a),R*math.sin(a),mix(47,40,k)))+shake(t,[.02,.4,.8,1.2,1.6],.5),(0,1,3.5),0);lens(c,33)
@@ -244,11 +245,11 @@ def pose(shot,S,t):
         if t<.42:g=ss(-.3,.42,t);d.location=(m.x,m.y,m.z-.004);d.scale=(g,g,g);S['pud'].scale=(.01,.01,.01)
         else:zz=m.z-.004-4.9*(t-.42)**2;h=zz<S['zf'];d.location=(m.x,m.y,zz);d.scale=(1,1,1) if not h else (0,0,0);u=min(1,(t-.42-math.sqrt(max(0,(m.z-S['zf'])/4.9)))/.10) if h else 0;S['pud'].scale=(max(.01,u),)*3
     if shot=='AM':
-        k=t/1.4;aim(c,lerp((.10,-.40,.23),(.07,-.33,.19),k),(.028,.0,.048),-.03);lens(c,50,.40,5);u=t/.38;e=S['c']
+        k=t/1.4;aim(c,lerp((.10,-.40,.23),(.07,-.33,.19),k),(.012,.0,.050),-.03);lens(c,40,.40,5);u=t/.38;e=S['c']
         if u<1:e.location=(.05,-.05,S['zt']+.20*(1-u*u));e.rotation_euler=(1.0+2.2*u,.4,2.2+1.5*u)
         else:w=1-math.exp(-(t-.38)*5);b=abs(math.sin((t-.38)*17))*.013*math.exp(-(t-.38)*8);e.location=(.055+.012*w,-.05-.008*w,S['zt']+b);e.rotation_euler=(math.pi/2+b*9,w*2.5,2.35+.35*w)
     for b in S.get('b',[]):b.at(t,b.t0*0+c.location.z,None) if 0 else b.at(t,c.location)
 SET=dict(A1=hill,F=hill,C=hill,R=hill,R2=hill,D0=road,D1=road,D2=road,A2=relief,E=relief,W=macro,AM=macro)
-EXPO=dict(A1=.55,F=.55,C=.45,R=.9,R2=.9,D0=.55,D1=.45,D2=.6,A2=.6,E=.9,W=.45,AM=.45)
+EXPO=dict(A1=.55,F=.55,C=.45,R=1.25,R2=1.2,D0=.55,D1=.45,D2=.6,A2=.6,E=1.1,W=.45,AM=.45)
 START=dict(A1=0,A2=3.95,W=9.0,AM=10.05,C=12.95,D0=15.4,D1=21.55,D2=25.9,E=29.3,R=35.4,R2=39.35,F=40.95)
 END=dict(A1=3.95,A2=7.65,W=10.05,AM=11.45,C=15.4,D0=18.9,D1=25.9,D2=28.15,E=31.65,R=37.2,R2=40.95,F=43.85)
