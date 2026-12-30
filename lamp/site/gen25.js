@@ -33,6 +33,7 @@ rows.forEach((x, i) => { if (['I', 'Y', 'Q'].includes(x.r[0])) lastImg = x.r[3];
       return g; }));
     else add(0, V((t, lt) => card7(t + OFF, lt, items, { expr: T => shock && T >= WT(shock, CUE[r[1]] + OFF - .6) && T < WT(shock, CUE[r[1]] + OFF - .6) + 1.8 ? 'shock' : '' }))); }
   else if (r[0] === 'M') { const o = r[3]; add(0, V((t, lt) => (o.glow || o.arrows || o.lines || o.lab ? map15(t, lt, Object.assign({ r: o.r || 'jpn' }, o)) : stage4(t, lt, o.r || 'jpn', o)) + (o.year ? yr4(o.year) : '')), Z(o.cx || 960, o.cy || 540, o.z0 || 1.0, o.z1 || 1.08, Math.max(d, 1))); }
+  else if (r[0] === 'D') { const f = DGR(r[3], r[4], d); add(0, V((t, lt) => f(t, lt)), Z(960, 540, 1.0, 1.05, Math.max(d, 1))); }
   else if (r[0] === 'B') add(0, V((t, lt) => black4(t) + type4(lt, .2, r[3], 960, 500, 64) + type4(lt, 1.4, r[4] || '', 960, 580, 34, '#c9b48a')));
   else if (r[0] === 'K') add(0, V((t, lt) => black4(t) + frame4(t, lt, r[3], { w: 640, h: 880, kb: .1, kbd: Math.max(d, 1), dark: .3 + .05 * Math.sin(t * 2), cap: r[4] || '' }) + (r[5] === 0 ? '' : lab4(lt, 1.2, '?', 960, 580, { bold: 1, fs: 240, col: '#e8c56a' }))));
   else if (r[0] === 'Y') add(0, V((t, lt) => full4(t, lt, r[3], { z0: 1.1, z1: 1.2, d }) + dim15(.45) + yb23(lt, r[4], r[5] || '')));
