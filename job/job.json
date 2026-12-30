@@ -4,26 +4,26 @@
  "h": 1920,
  "fps": 30,
  "crf": 17,
- "note": "DOC07 short, 4 parts only",
+ "note": "DOC07 short v2, 4 parts only",
  "chunks": [
   [
    "short07/index.html",
    0,
-   13.6
+   14.4
   ],
   [
    "short07/index.html",
-   13.6,
-   24.6
+   14.4,
+   26.3
   ],
   [
    "short07/index.html",
-   24.6,
-   35.7
+   26.3,
+   38.2
   ],
   [
    "short07/index.html",
-   35.7,
+   38.2,
    50.533333
   ]
  ]
