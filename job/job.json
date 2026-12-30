@@ -1,35 +1,30 @@
 {
- "page": "doc07/index.html",
- "w": 1920,
- "h": 1080,
+ "page": "short07/index.html",
+ "w": 1080,
+ "h": 1920,
  "fps": 30,
- "crf": 18,
- "note": "doc07 patch: three empty moments",
+ "crf": 17,
+ "note": "DOC07 short, 4 parts only",
  "chunks": [
   [
-   "doc07/index.html",
-   528,
-   540
+   "short07/index.html",
+   0,
+   13.6
   ],
   [
-   "doc07/index.html",
-   540,
-   552
+   "short07/index.html",
+   13.6,
+   24.6
   ],
   [
-   "doc07/index.html",
-   996,
-   1008
+   "short07/index.html",
+   24.6,
+   35.7
   ],
   [
-   "doc07/index.html",
-   1008,
-   1020
-  ],
-  [
-   "doc07/index.html",
-   1116,
-   1128
+   "short07/index.html",
+   35.7,
+   50.533333
   ]
  ]
 }
