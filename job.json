@@ -1,1 +1,1 @@
-{"scene":"town.html","t0":0,"t1":18.5,"fps":24,"parts":5}
+{"scene": "town.html", "t0": 0, "t1": 1, "fps": 24, "parts": 5, "prof": [["base", ""], ["noshadow", "R.shadowMap.autoUpdate=false"], ["plainwall", "TOWN.children.forEach(o=>{if(o.material.vertexColors&&!o.material.alphaTest)o.material=new THREE.MeshLambertMaterial({vertexColors:true})})"], ["nopeople", "lod=()=>{};FOLK.forEach(f=>f.G.visible=false);CARS.forEach(c=>c.visible=false)"], ["nomax_noenv", "scene.environment=null"]]}
