@@ -1,0 +1,42 @@
+name: maxink
+on:
+  push:
+    branches: [max-ink]
+concurrency: { group: maxink, cancel-in-progress: true }
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs: { ks: "${{ steps.p.outputs.ks }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: echo "ks=$(python3 -c "import json;print(list(range(json.load(open('job.json'))['parts'])))")" >> $GITHUB_OUTPUT
+  part:
+    needs: plan
+    runs-on: ubuntu-24.04
+    strategy: { fail-fast: false, max-parallel: 5, matrix: { k: "${{ fromJson(needs.plan.outputs.ks) }}" } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/ms-playwright, key: pw-ink-1 }
+      - run: pip install -q playwright imageio-ffmpeg==0.6.0 && python -m playwright install chromium
+        timeout-minutes: 5
+      - run: python part.py ${{ matrix.k }}
+        timeout-minutes: 90
+      - uses: actions/upload-artifact@v4
+        with: { name: "part-${{ matrix.k }}", path: "part_*.mp4", retention-days: 1, compression-level: 0 }
+  join:
+    needs: part
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { pattern: 'part-*', merge-multiple: true, path: parts }
+      - run: |
+          pip install -q imageio-ffmpeg==0.6.0
+          FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+          ls parts/*.mp4 | sort | sed "s/^/file '/; s/$/'/" > list.txt
+          $FF -v error -y -f concat -safe 0 -i list.txt -c copy video_only.mp4
+      - uses: actions/upload-artifact@v4
+        with: { name: video_only, path: video_only.mp4, retention-days: 1, compression-level: 0 }
