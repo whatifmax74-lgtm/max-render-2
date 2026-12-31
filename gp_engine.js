@@ -56,6 +56,7 @@ function wt2(t,txt,p,h,a,b,o){if(t<a||t>b)return;const fx=FIX[Math.round(a*100)/
 const OLDSIGN=scene.children.filter(o=>o.geometry&&o.geometry.type=='PlaneGeometry'&&o.position.y>40&&!o.isGroup);window.OS=OLDSIGN.map(o=>[o.position.x,o.position.y,o.position.z]);
 GUS.ly0=GUSP.ly0=TEACH.ly0=.35;NB.F.traverse(o=>{o.castShadow=false});
 let SETN=0;
+window.LIVE=()=>[...PROPS,...CAST.map(p=>p.G),MP.tw,...MP.b.map(b=>b.q)];// never bake moving things into the once-per-shot shadow map
 function begin(s,t){NOW=t;WIND.value=t;O=s.o;TQ.length=0;for(const k in SETS)SETS[k].visible=k==s.set;const tw=s.set=='TOWN',rm=s.set=='RM';TOWN.visible=tw||rm;clouds.visible=tw||rm;OLDSIGN.forEach(o=>o.visible=false);RM.visible=rm;HL.visible=rm;SH.visible=false;TWR.visible=tw;for(const p of CAST)p.G.visible=false;for(const p of PROPS)p.visible=false;for(const c of CARS)c.visible=false;for(const o of[CHECK,BOWL,SPOON])o.visible=false;backwards(false);MAX.hat.visible=false;MAX.syrup.visible=false;KID.hat.visible=true;clouds.position.x=t*.8;window.SKEY=100+SCN.indexOf(s);TSGN.visible=s.sk!=2}
 const HASH=location.hash.slice(1).split(',');
 function frame(s,t){soften(s,t);begin(s,t);const l=typeof s.ly=='function'?s.ly(t):s.ly;sun.intensity=l.sun;sun.color.set(l.sc||'#ffe9c6');HEMI.intensity=l.hemi;scene.environmentIntensity=l.env;fill.intensity=l.fill;PL.intensity=l.pl;SKYM.material.map=l.dusk?SKYD:SKY0;SKYM.material.color.set(l.sky||'#fff');const pp=l.p||[.4,2.3,.4];PL.position.set(O.x+pp[0],O.y+pp[1],O.z+pp[2]);
