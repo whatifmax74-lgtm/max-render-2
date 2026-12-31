@@ -7,7 +7,7 @@ if j.get('prof'):
     rc=subprocess.call([sys.executable,'prof_gh.py',str(k)]); open(f'part_{k:02d}.mp4','wb').write(b'x'); sys.exit(rc)
 with sync_playwright() as p:
     br=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist','--allow-file-access-from-files']); pg=br.new_page(viewport={'width':1920,'height':1080}); pg.on('pageerror',lambda e:err.append(str(e)))
-    pg.goto(pathlib.Path(j['scene']).resolve().as_uri(),timeout=120000)
+    pg.goto(pathlib.Path(j['scene']).resolve().as_uri()+('#'+str(j['rs']) if j.get('rs') else ''),timeout=120000)
     print('font',pg.evaluate("Promise.all([...document.fonts].map(f=>f.load())).then(f=>f.length)"))
     pg.evaluate("typeof READY==='undefined'?0:READY")
     ff=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',str(fps),'-i','-','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',f'part_{k:02d}.mp4'],stdin=subprocess.PIPE)
