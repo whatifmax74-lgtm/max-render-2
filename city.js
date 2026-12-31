@@ -112,9 +112,9 @@ const sun=new T.DirectionalLight('#ffe9c6',2.75);sun.castShadow=true;sun.shadow.
 growLeaves();
 const fill=new T.DirectionalLight('#eaf1ff',.5);scene.add(fill,fill.target);
 function sunAt(x,z,r){sun.target.position.set(x,0,z);sun.position.set(x+34,58,z+40);const c=sun.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=190;c.updateProjectionMatrix()}
-// soft shadows: 5 samples first, the other 12 only where a shadow edge crosses the pixel
+// soft shadows: 9 samples first, the other 8 only where a shadow edge crosses the pixel
 {const k='shadowmap_pars_fragment',c=T.ShaderChunk[k],i=c.indexOf('shadow = ('),e='* ( 1.0 / 17.0 );',j=c.indexOf(e,i)+e.length,q=(x,y)=>`texture2DCompare(shadowMap,shadowCoord.xy+vec2(${x},${y}),shadowCoord.z)`;
-if(i<0||j<i)throw Error('shadow patch');T.ShaderChunk[k]=c.slice(0,i)+`shadow=${[['dx0','dy0'],['dx1','dy0'],['0.0','0.0'],['dx0','dy1'],['dx1','dy1']].map(p=>q(...p)).join('+')};if(shadow>.5&&shadow<4.5){shadow=(shadow+${[['0.0','dy0'],['dx2','dy2'],['0.0','dy2'],['dx3','dy2'],['dx0','0.0'],['dx2','0.0'],['dx3','0.0'],['dx1','0.0'],['dx2','dy3'],['0.0','dy3'],['dx3','dy3'],['0.0','dy1']].map(p=>q(...p)).join('+')})/17.0;}else shadow=step(2.5,shadow);`+c.slice(j)}
+if(i<0||j<i)throw Error('shadow patch');T.ShaderChunk[k]=c.slice(0,i)+`shadow=${[['dx0','dy0'],['dx1','dy0'],['0.0','0.0'],['dx0','dy1'],['dx1','dy1'],['0.0','dy0'],['dx0','0.0'],['dx1','0.0'],['0.0','dy1']].map(p=>q(...p)).join('+')};if(shadow>.5&&shadow<8.5){shadow=(shadow+${[['dx2','dy2'],['0.0','dy2'],['dx3','dy2'],['dx2','0.0'],['dx3','0.0'],['dx2','dy3'],['0.0','dy3'],['dx3','dy3']].map(p=>q(...p)).join('+')})/17.0;}else shadow=step(4.5,shadow);`+c.slice(j)}
 // ---------- characters ----------
 const outl=new T.ShaderMaterial({side:T.BackSide,uniforms:{w:{value:.0014}},vertexShader:'uniform float w;void main(){vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 d=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);p.xy+=d*vec2(1.,1.7778)*w*min(p.w,9.);gl_Position=p;}',fragmentShader:'void main(){gl_FragColor=vec4(.07,.07,.1,1.);}'});
 // soft cloth folds
