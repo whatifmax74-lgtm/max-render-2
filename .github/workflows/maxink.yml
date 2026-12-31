@@ -14,7 +14,7 @@ jobs:
   part:
     needs: plan
     runs-on: ubuntu-24.04
-    strategy: { fail-fast: false, max-parallel: 5, matrix: { k: "${{ fromJson(needs.plan.outputs.ks) }}" } }
+    strategy: { fail-fast: false, max-parallel: 7, matrix: { k: "${{ fromJson(needs.plan.outputs.ks) }}" } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
