@@ -10,7 +10,7 @@ with sync_playwright() as p:
     pg.goto(pathlib.Path(j['scene']).resolve().as_uri(),timeout=120000)
     print('font',pg.evaluate("Promise.all([...document.fonts].map(f=>f.load())).then(f=>f.length)"))
     pg.evaluate("typeof READY==='undefined'?0:READY")
-    ff=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',str(fps),'-i','-','-c:v','libx264','-preset','medium','-crf','17','-pix_fmt','yuv420p',f'part_{k:02d}.mp4'],stdin=subprocess.PIPE)
+    ff=subprocess.Popen([imageio_ffmpeg.get_ffmpeg_exe(),'-v','error','-y','-f','image2pipe','-c:v','mjpeg','-r',str(fps),'-i','-','-c:v','libx264','-preset','medium','-crf','20','-pix_fmt','yuv420p',f'part_{k:02d}.mp4'],stdin=subprocess.PIPE)
     s=time.time()
     for f in fr: ff.stdin.write(base64.b64decode(pg.evaluate("t=>{render(t);return document.getElementById('c').toDataURL('image/jpeg',.94).split(',')[1]}",f/fps)))
     ff.stdin.close(); rc=ff.wait(); br.close()

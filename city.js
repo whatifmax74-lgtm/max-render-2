@@ -104,17 +104,32 @@ else if(K==7){diffuseColor.rgb*=.74+.42*fin;if(abs(wn.y)>.3&&abs(wn.y)<.97)diffu
 else if(K==5||K==8){vec3 v=normalize(vW-cameraPosition),r=reflect(v,wn);float fr=pow(1.-abs(dot(v,wn)),3.);gGl=K==8?.62:clamp(.46+.5*fr,0.,.92);gRef=skyRef(r,vW);diffuseColor.rgb*=K==8?.55:.30;if(K==5&&vW.y<3.6){gGl*=.62;float sh=smoothstep(.06,.0,abs(fract(vW.y*1.55)-.5));float lt=smoothstep(.9,2.7,vW.y);vec3 inn=mix(vec3(.10,.075,.055),vec3(.46,.34,.20),lt*(.5+.5*fb(u*1.3)));inn=mix(inn,vec3(.30,.20,.12),sh*.6);vec2 bi=floor(vec2(u.x*5.,vW.y*1.55+.5));float it=step(.35,h2(bi))*step(.18,fract(u.x*5.))*step(fract(vW.y*1.55+.5),.25+.4*h2(bi+3.));inn=mix(inn,vec3(.55*h2(bi+1.),.42*h2(bi+2.),.38*h2(bi+4.)),it*.7);diffuseColor.rgb=inn;}if(K==5){float cu=smoothstep(.45,.5,fract(vW.y*.345+.21));diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.50,.45,.37)*.7,cu*step(.5,h2(floor(u*vec2(.45,.345))))*step(3.6,vW.y));}}
 if(abs(wn.y)<.4&&K!=8)diffuseColor.rgb*=mix(.66,1.,smoothstep(0.,1.3,vW.y+.2*fin));
 if(wn.y>.7&&K==3){float w=min(abs(abs(vW.x)-8.8),abs(abs(vW.z)-9.1));diffuseColor.rgb*=mix(.68,1.,smoothstep(0.,.9,w));}`).replace('#include <opaque_fragment>','outgoingLight=mix(outgoingLight,gRef,gGl);\n#include <opaque_fragment>')};return TM});
-window.TRIS=0;const TOWN=new T.Group();scene.add(TOWN);for(const k in cells){const a=cells[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(a.n,3));g.setAttribute('color',new T.Float32BufferAttribute(a.c,3));const pz=new T.Mesh(g,PRE);pz.renderOrder=-1;TOWN.add(pz);const m=new T.Mesh(g,TOWNMATS[+k.split('_')[2]]);m.castShadow=m.receiveShadow=true;TOWN.add(m);window.TRIS+=a.p.length/9}
+window.TRIS=0;const TOWN=new T.Group();scene.add(TOWN);for(const k in cells){const a=cells[k],g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a.p,3));g.setAttribute('normal',new T.Float32BufferAttribute(a.n,3));g.setAttribute('color',new T.Float32BufferAttribute(a.c,3));const m=new T.Mesh(g,TOWNMATS[+k.split('_')[2]]);m.castShadow=m.receiveShadow=true;TOWN.add(m);window.TRIS+=a.p.length/9}
 // sky + clouds
 {const c=document.createElement('canvas');c.width=8;c.height=256;const k=c.getContext('2d'),q=k.createLinearGradient(0,0,0,256);q.addColorStop(0,'#4f94cf');q.addColorStop(.42,'#8fc1e2');q.addColorStop(.53,'#d9e6e8');q.addColorStop(1,'#d9e6e8');k.fillStyle=q;k.fillRect(0,0,8,256);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;scene.add(new T.Mesh(new T.SphereGeometry(400,24,24),new T.MeshBasicMaterial({map:t,side:T.BackSide,fog:false})))}
 const clouds=new T.Group();{const m=new T.MeshLambertMaterial({color:'#fff',emissive:'#8fa6b8',emissiveIntensity:.95,fog:false});for(let i=0;i<13;i++){const g=new T.Group();for(let j=0;j<6;j++){const b=new T.Mesh(ICO,m),r=6+rnd()*6;b.scale.set(r*1.25,r*.72,r);b.position.set((j-2.5)*8+rnd()*3,rnd()*4,rnd()*6);g.add(b)}g.position.set((rnd()*2-1)*230,64+rnd()*55,-170-rnd()*90);clouds.add(g)}scene.add(clouds)}
 const sun=new T.DirectionalLight('#ffe9c6',2.75);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0006;sun.shadow.normalBias=.05;sun.shadow.radius=3;scene.add(sun,sun.target,new T.HemisphereLight('#cfe2f5','#c4b29a',2.3));
 growLeaves();
+const sun2=new T.DirectionalLight('#fff',.001);sun2.castShadow=true;sun2.shadow.mapSize.set(1536,1536);sun2.shadow.bias=-.0006;sun2.shadow.normalBias=.03;sun2.shadow.radius=2.2;scene.add(sun2,sun2.target);
 const fill=new T.DirectionalLight('#eaf1ff',.5);scene.add(fill,fill.target);
 function sunAt(x,z,r){sun.target.position.set(x,0,z);sun.position.set(x+34,58,z+40);const c=sun.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=190;c.updateProjectionMatrix()}
 // soft shadows: 9 samples first, the other 8 only where a shadow edge crosses the pixel
 {const k='shadowmap_pars_fragment',c=T.ShaderChunk[k],i=c.indexOf('shadow = ('),e='* ( 1.0 / 17.0 );',j=c.indexOf(e,i)+e.length,q=(x,y)=>`texture2DCompare(shadowMap,shadowCoord.xy+vec2(${x},${y}),shadowCoord.z)`;
 if(i<0||j<i)throw Error('shadow patch');T.ShaderChunk[k]=c.slice(0,i)+`shadow=${[['dx0','dy0'],['dx1','dy0'],['0.0','0.0'],['dx0','dy1'],['dx1','dy1'],['0.0','dy0'],['dx0','0.0'],['dx1','0.0'],['0.0','dy1']].map(p=>q(...p)).join('+')};if(shadow>.5&&shadow<8.5){shadow=(shadow+${[['dx2','dy2'],['0.0','dy2'],['dx3','dy2'],['dx2','0.0'],['dx3','0.0'],['dx2','dy3'],['0.0','dy3'],['dx3','dy3']].map(p=>q(...p)).join('+')})/17.0;}else shadow=step(4.5,shadow);`+c.slice(j)}
+// two shadow maps for one sun: [0] the town, drawn once per shot; [1] people and cars, drawn every frame. Faces turned away from the sun skip both.
+{const k='lights_fragment_begin',C0=T.ShaderChunk[k],a=C0.indexOf('directionalLightShadow = directionalLightShadows[ i ];'),e=C0.indexOf('#endif',a),r='RE_Direct( directLight, geometryPosition',z=C0.indexOf(r,e),y=C0.indexOf(';',z)+1;if(a<0||e<0||z<0)throw Error('light patch');
+T.ShaderChunk[k]=C0.slice(0,a)+`#if UNROLLED_LOOP_INDEX == 0
+if(directLight.visible&&receiveShadow&&dot(geometryNormal,directLight.direction)>0.){directionalLightShadow=directionalLightShadows[0];float sA=getShadow(directionalShadowMap[0],directionalLightShadow.shadowMapSize,directionalLightShadow.shadowIntensity,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[0]);
+#if NUM_DIR_LIGHT_SHADOWS > 1
+if(sA>0.){directionalLightShadow=directionalLightShadows[1];sA=min(sA,getShadow(directionalShadowMap[1],directionalLightShadow.shadowMapSize,directionalLightShadow.shadowIntensity,directionalLightShadow.shadowBias,directionalLightShadow.shadowRadius,vDirectionalShadowCoord[1]));}
+#endif
+directLight.color*=sA;}
+#endif
+`+C0.slice(e,z)+`
+#if UNROLLED_LOOP_INDEX != 1
+`+C0.slice(z,y)+`
+#endif
+`+C0.slice(y)}
 // ---------- characters ----------
 const outl=new T.ShaderMaterial({side:T.BackSide,uniforms:{w:{value:.0014}},vertexShader:'uniform float w;void main(){vec4 p=projectionMatrix*modelViewMatrix*vec4(position,1.);vec3 n=normalize(normalMatrix*normal);vec2 d=normalize((projectionMatrix*vec4(n,0.)).xy+1e-5);p.xy+=d*vec2(1.,1.7778)*w*min(p.w,9.);gl_Position=p;}',fragmentShader:'void main(){gl_FragColor=vec4(.07,.07,.1,1.);}'});
 // soft cloth folds
@@ -203,5 +218,8 @@ function car(c,ci){const g=new T.Group(),pt=mat(c,.24,.28,1.15),gl=mat('#1c262c'
   if(ci==3){box(new T.MeshStandardMaterial({color:'#f6e7a6',emissive:'#f6d86a',emissiveIntensity:.5}),0,RY+.11,-.35,.5,.14,.2)}
   scene.add(g);g.roll=d=>g.children.forEach(o=>{if(o.userData.wh)o.rotation.x=d/.337});return g}
 const CARS=['#2f5f86','#c9c8c2','#9c2f26','#d9a521','#3f6b58','#4a4d55'].map(car);
+// static / moving casters
+function splitShadows(R){const o0=R.shadowMap.render,orig=(...a)=>o0.apply(R.shadowMap,a);let key="";sun.shadow.autoUpdate=false;R.shadowMap.render=(L0,s,c)=>{const p=sun.position,k=[p.x,p.z,sun.shadow.camera.right].map(x=>x.toFixed(3)).join(),mv=[MAX,...FOLK].map(o=>o.G).concat(CARS),vis=mv.map(o=>o.visible);if(k!==key||!sun.shadow.map){key=k;mv.forEach(o=>o.visible=false);sun.shadow.needsUpdate=true;orig([sun],s,c);mv.forEach((o,i)=>o.visible=vis[i])}const tv=TOWN.visible;TOWN.visible=false;orig([sun2],s,c);TOWN.visible=tv}}
+function sun2At(x,z,r){sun2.target.position.set(x,0,z);sun2.position.set(x+34,58,z+40);const c=sun2.shadow.camera;c.left=c.bottom=-r;c.right=c.top=r;c.near=1;c.far=190;c.updateProjectionMatrix()}
 // reflections for paint, skin, chrome: a small painted sky + street
 function makeEnv(R){const c=document.createElement('canvas');c.width=512;c.height=256;const k=c.getContext('2d'),q=k.createLinearGradient(0,0,0,256);q.addColorStop(0,'#5b9bd4');q.addColorStop(.38,'#b9d6ea');q.addColorStop(.47,'#e9eef0');q.addColorStop(.52,'#7d7a78');q.addColorStop(1,'#5a5856');k.fillStyle=q;k.fillRect(0,0,512,256);for(let x=0;x<512;x+=22){k.fillStyle=['#8a5a4a','#a39480','#6f7d80','#94705a'][x/22%4];const h=14+((x*37)%26);k.fillRect(x,126-h,20,h+4)}k.fillStyle='rgba(255,255,255,.8)';for(const p of[[90,50,40],[250,38,55],[400,60,44]]){k.beginPath();k.ellipse(p[0],p[1],p[2],9,0,0,7);k.fill()}const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;const e=new T.Scene();e.add(new T.Mesh(new T.SphereGeometry(50,32,16),new T.MeshBasicMaterial({map:t,side:T.BackSide})));const su=new T.Mesh(new T.SphereGeometry(4,12,8),new T.MeshBasicMaterial({color:new T.Color(28,25,20)}));su.position.set(20,30,24);e.add(su);const pm=new T.PMREMGenerator(R);scene.environment=pm.fromScene(e,.01).texture;pm.dispose()}
