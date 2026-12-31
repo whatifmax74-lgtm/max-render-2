@@ -3,6 +3,7 @@ from playwright.sync_api import sync_playwright
 import imageio_ffmpeg
 j=json.load(open('job.json')); k=int(sys.argv[1]); n=j['parts']; fps=j['fps']
 a,b=round(j['t0']*fps),round(j['t1']*fps); N=b-a; fr=range(a+N*k//n,a+N*(k+1)//n); err=[]
+if j.get('segs'): fr=range(*j['segs'][k])
 if j.get('prof'):
     rc=subprocess.call([sys.executable,'prof_gh.py',str(k)]); open(f'part_{k:02d}.mp4','wb').write(b'x'); sys.exit(rc)
 with sync_playwright() as p:
