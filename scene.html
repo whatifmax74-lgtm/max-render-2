@@ -32,7 +32,7 @@ function head(c,yaw,mood,t,o={}){const ft=(a,y)=>({x:R*S(a+yaw)*Math.sqrt(1-(y/R
   const ea=.36,bl=blink(t,c.bo||0),lx=(o.lx??yaw*1.1),ly=o.ly||0;
   for(const s of[-1,1]){const f=ft(ea*s,-14);if(f.k<.12)continue;g.save();g.translate(f.x,f.y);g.scale(f.k,1);
     if(mood=='laugh'){g.beginPath();g.arc(0,12,27,PI*1.12,PI*1.88);ink(null,10,line)}
-    else{const big=mood=='shock'?1.2:1,ea2=32*big,eb=38*big*bl;el(0,0,ea2,eb,white,c.black?0:5);g.save();g.beginPath();g.ellipse(0,0,ea2-(c.black?0:3),eb-(c.black?0:3),0,0,7);g.clip();const pr=mood=='shock'?12:16;el(lx*17,ly*17+3,pr,pr*1.12,'#17101f');el(lx*17+5,ly*17-3,pr*.34,pr*.34,'#fff');
+    else{const big=mood=='shock'?1.2:1,ea2=32*big,eb=38*big*bl;el(0,0,ea2,eb,white,c.black?0:5);g.save();g.beginPath();g.ellipse(0,0,ea2-(c.black?0:3),Math.max(.5,eb-(c.black?0:3)),0,0,7);g.clip();const pr=mood=='shock'?12:16;el(lx*17,ly*17+3,pr,pr*1.12,'#17101f');el(lx*17+5,ly*17-3,pr*.34,pr*.34,'#fff');
       const lid=mood=='flat'?.52:mood=='smirk'?(s<0?.5:.3):mood=='sly'?.36:0;if(lid){g.fillStyle=c.black?'#2b2434':c.lid||c.skin;g.fillRect(-50,-60,100,60-38+76*lid);pp([[-50,-38+76*lid],[50,-38+76*lid]],1);ink(null,6,c.black?'#0f0b14':INK)}g.restore();
       if(c.lash){for(const k of[0,1]){pp([[s*(20+k*9),-32*bl+k*9],[s*(34+k*9),-46*bl+k*10]],1);ink(null,6)}}}
     if(c.glass){g.beginPath();g.arc(0,2,38,0,7);ink(null,7,c.glass)}
