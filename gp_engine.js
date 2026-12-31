@@ -11,11 +11,12 @@ const TSGN=TWR.children.find(o=>o.geometry&&o.geometry.type=='PlaneGeometry'),LE
 const say=(P_,txt,a,d)=>{if(!SPK.has(P_))SPK.set(P_,[]);SPK.get(P_).push(speech(txt,a,d))},mouthOf=(P_,t)=>{for(const f of SPK.get(P_)||[]){const m=f(t);if(m)return m}return null};
 let NOW=0;
 function at_(P_,x,y,z,ry,s,pose){P_.G.visible=true;P_.G.position.set(O.x+x,O.y+y,O.z+z);P_.G.rotation.set(0,ry,0);P_.G.scale.setScalar(s);P_.set(NOW,{mood:'calm',mouth:mouthOf(P_,NOW),...pose,ly:(pose.ly||0)+(P_.ly0||0)});P_.held=[];P_.G.updateMatrixWorld(true)}
+const mixL=(A,B,k)=>{if(k<=0)return A;const o={...B};for(const q of['sun','hemi','env','fill','pl','r'])o[q]=L(A[q],B[q],k);o.g=B.g.map((s,i)=>{const x=A.g[i].match(/[\d.]+/g),y=s.match(/[\d.]+/g),v=y.map((n,j)=>L(+x[j],+n,k));return`rgba(${v[0]|0},${v[1]|0},${v[2]|0},${v[3].toFixed(3)})`});return o};
 const FLOOR=()=>O===TO?.16:0;
 const st=(P_,x,z,ry=0,pose={},o={})=>at_(P_,x,(o.y||0)+FLOOR(),z,ry,P_.sc*(o.s||1),pose);
 const sit_=(P_,x,z,ry,hip,pose={},o={})=>{const s=P_.sc*(o.s||1),y=hip+FLOOR()-.70*s;at_(P_,x,y,z,ry,s,{sit:.70,ft:Math.max(.27,(FLOOR()-y)/s+.09),...pose})};
 // walk from a to b between ta and tb, stand still outside
-function go(P_,ta,tb,a,b,pose={},end=0,o={}){const k=clamp((NOW-ta)/(tb-ta)),d=Math.hypot(b[0]-a[0],b[1]-a[1]),s=P_.sc*(o.s||1),mv=NOW>ta&&NOW<tb,dir=Math.atan2(b[0]-a[0],b[1]-a[1]);st(P_,L(a[0],b[0],k),L(a[1],b[1],k),mv?dir:NOW<=ta?(o.r0??dir):L(dir,end,P(NOW,tb,tb+.3)),{...(mv?{walk:k*d/(1.3*s)}:{}),...pose},o)}
+function go(P_,ta,tb,a,b,pose={},end=0,o={}){const k=clamp((NOW-ta)/(tb-ta)),d=Math.hypot(b[0]-a[0],b[1]-a[1]),s=P_.sc*(o.s||1),mv=NOW>ta&&NOW<tb,dir=Math.atan2(b[0]-a[0],b[1]-a[1]);st(P_,L(a[0],b[0],k),L(a[1],b[1],k),mv?(o.r0!=null&&o.sm?L(o.r0,dir,P(NOW,ta,ta+.22)):dir):NOW<=ta?(o.r0??dir):L(dir,end,P(NOW,tb,tb+.3)),{...(mv?{walk:k*d/(1.3*s)}:{}),...pose},o)}
 const tp=(q,x,y,z,ry=0,s=1,o={})=>{q.visible=s>.001;q.position.set(O.x+x,O.y+y+(O===TO?.16:0),O.z+z);q.rotation.set(o.rx||0,ry,o.rz||0,'YXZ');q.scale.setScalar(Math.max(.001,s))};
 const hold=(P_,p,q,ry=0,s=1,rx=0,rz=0)=>{const w=P_.B.localToWorld(V(...p));q.visible=true;q.position.copy(w);q.rotation.set(rx,P_.G.rotation.y+ry,rz,'YXZ');q.scale.setScalar(s);P_.held.push(q)};
 const tx=(txt,x,y,z,h,a,b,o={})=>{TQ.push([txt,V(O.x+x,O.y+y+(O===TO?.16:0),O.z+z),h,a,b,o]);const k=txt.replace(/[0-9,.]+/g,o.cnt?'#':'$&')+'|'+a.toFixed(2);if(NOW>=a&&!CUES[k])CUES[k]={t:a,txt,o:o.sfx||'pop'}};
