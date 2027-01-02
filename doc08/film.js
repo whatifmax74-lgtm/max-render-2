@@ -27,7 +27,7 @@ function render(t){g2.setTransform(1,0,0,1,0,0);g2.globalAlpha=1;g2.filter='none
  for(const[a,b,x,c]of LB){const q=win(t,a,b);if(q>0){text(x,1830,80,25,.76*q,{al:'right',ls:5,w:400});if(c)text(c,1830,1040,20,.6*q,{al:'right',ls:2,w:300})}}
  const a=P(t,74,75.1)*(1-P(t,78.0,78.9));if(a>0){g2.fillStyle=`rgba(6,9,13,${.35*a})`;g2.fillRect(0,0,W,H);text('FROZEN FILM',960+L(14,0,a),590,190,a,{al:'center',w:700,ls:L(46,24,P(t,74,78.6)),c:'#fff'})}
  const big=(x,a,b,y,px,c='#fff')=>text(x,960,y,px,win(t,a,b,.45),{al:'center',w:700,ls:px*.1,c});
- big('67 FEET ACROSS',V2+6.9,V2+10,930,92);big('DANES ISLAND',V2+34.9,V2+38.6,930,92);big('11 JULY 1897',V3+.2,V3+3.4,930,92);big('14 JULY 1897',V4+87.3,V4+91,930,92);big('65 HOURS',V4+91.9,V4+94.2,930,110);big('488 MILES TO THE NORTH POLE',V4+98.8,V4+101.6,930,84);big('NOBODY KNEW WHERE THEY WERE',V4+102,V4+104.8,930,70);
+ big('67 FEET ACROSS',V2+6.9,V2+10,930,92);big('DANES ISLAND',V2+34.9,V2+38.6,930,92);big('NILS AND ANNA',V2+122.4,V2+127.6,960,76);big('11 JULY 1897',V3+.2,V3+3.4,930,92);big('14 JULY 1897',V4+87.3,V4+91,930,92);big('65 HOURS',V4+91.9,V4+94.2,930,110);big('488 MILES TO THE NORTH POLE',V4+98.8,V4+101.6,930,84);big('NOBODY KNEW WHERE THEY WERE',V4+102,V4+104.8,930,70);
  const fl=cl(1-(t-V4-119.62)/.5)*(t>V4+119.6?1:0);if(fl>0){g2.globalAlpha=fl*fl;g2.fillStyle='#fff';g2.fillRect(0,0,W,H);g2.globalAlpha=1}
  const p=P(t,V4+133.3,V4+134.2);if(p>0){g2.fillStyle=`rgba(5,2,1,${.45*p})`;g2.fillRect(0,0,W,H);text('PART TWO',960,600,200,p,{al:'center',w:700,ls:L(50,28,P(t,V4+133.3,LEN-1)),c:'#fff'})}
  const e=P(t,LEN-1.6,LEN-.1);if(e>0){g2.globalAlpha=e;g2.fillStyle='#000';g2.fillRect(0,0,W,H);g2.globalAlpha=1}}
