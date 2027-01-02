@@ -26,7 +26,7 @@ rows.forEach((x, i) => { if (['I', 'Y', 'Q'].includes(x.r[0])) lastImg = x.r[3];
     add(0, V((t, lt) => full4(t, lt, img, { fx, fy, z0: 1.08, z1: 1.24, pan: .2, d: d1, cap })));
     if (split) add(d1, V((t, lt) => full4(t, lt, img, { fx: 1 - fx * .6 - .2, fy, z0: 1.45, z1: 1.6, pan: -.15, d: d - d1 }))); }
   else if (r[0] === 'C') { const s0 = CUE[r[1]] + OFF - .6, s1 = x.at + d + OFF + .3;   // search the word only inside this shot; else pop at the start
-    const items = r[3].map((it, j) => { const w = WORDS.find(w => w[1] === it[0] && w[0] >= s0 && w[0] <= s1); return [it[0], w ? w[0] : x.at + OFF + .25 + j * .35, it[1], it[2], it[3], it[4]]; }); const shock = r[4];
+    const items = r[3].map((it, j) => { const w = WORDS.find(w => w[1] === it[0] && w[0] >= s0 && w[0] <= s1); return [it[0], w ? w[0] : x.at + OFF + .25 + j * .35, it[1], it[2], it[3], it[4]]; }); { const S = x.at + OFF, f = items.reduce((p, c) => c[1] < p[1] ? c : p, items[0]); items.forEach(c => { if (c[1] > s1 - .7) c[1] = Math.max(S + .2, s1 - .9); }); if (f && f[1] > S + .8) f[1] = S + .6; } const shock = r[4];
     const prevC = i > 0 && rows[i - 1].r[0] === 'C' && r[3].every(it => typeof it[1] === 'string'); const bg = lastImg;
     if (prevC && bg) add(0, V((t, lt) => { const T = t + OFF; let g = full4(t, lt, bg, { fx: .5, fy: .5, z0: 1.2, z1: 1.3, d }) + dim15(.62);   // second card in a row: no host, icons over the last real image
       items.forEach(it => { const at = it[1]; const k = pop4(T, at, .3); if (k > 0) g += `<g transform="translate(${it[3]},${it[4]}) scale(${(it[5] || 1) * 1.8 * k})"><circle r="70" fill="#fffaf0" opacity=".92" stroke="#1e140d" stroke-width="4"/>${typeof it[2] === 'function' ? it[2](T) : I4[it[2]](T)}</g>`; });
