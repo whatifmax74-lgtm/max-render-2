@@ -91,7 +91,7 @@ if json.loads(out(GH, 'run', 'view', rid, '-R', repo, '--json', 'conclusion'))['
 log(f'render done in {(time.time() - st) / 60:.1f} min, downloading...')
 
 # 4. download + add the audio
-dl = os.path.join(B, 'out', 'cloud_' + stamp); os.makedirs(dl, exist_ok=True)
+dl = os.path.join(os.environ.get('LAMP_DL') or os.path.join(B, 'out'), 'cloud_' + stamp); os.makedirs(dl, exist_ok=True)
 for _try in range(5):   # big downloads can drop on a slow line
     if subprocess.run([GH, 'run', 'download', rid, '-R', repo, '-n', 'video_only', '-D', dl]).returncode == 0: break
     log('download failed, retrying...'); shutil.rmtree(dl, ignore_errors=True); os.makedirs(dl); time.sleep(15)
